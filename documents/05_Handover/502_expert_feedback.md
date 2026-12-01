@@ -11,7 +11,7 @@ nav_order: 2
 
 | Date | Location | Topic | Participants | Status |
 |---|---|---|---|---|
-| ~16.11.26 | | [Feedback Session 1](#feedback-session-1) | Juan Cardoso, Florian Huber, Philip Stark | Planned |
+| 16.11.26 | Teams | [Feedback Session 1](#feedback-session-1) | Juan Cardoso, Florian Huber | Done |
 | ~14.12.26 | | [Feedback Session 2](#feedback-session-2) | Juan Cardoso, Florian Huber, Philip Stark | Planned |
 | ~22.01.27 | | [Feedback Session 3](#feedback-session-3) | Juan Cardoso, Florian Huber, Philip Stark | Planned |
 
@@ -19,11 +19,11 @@ nav_order: 2
 
 ## Feedback Session 1
 
-**Discussion:**
+**Discussion:** First check-in with the PM expert. I introduced the project, the current status and the findings so far. I also mentioned that I would be absent for part of Sprint 1 and that the project would be delayed.
 
-**Feedback:**
+**Feedback:** The delay is acceptable as long as it is documented in the sprint review. Plan buffers in the sprints.
 
-**Changes made:**
+**Changes made:** The delay and the carried-over stories are documented in the [Sprint 1 review](../04_Sprint_overview/401_sprint1.md#sprint-review). Buffers and the time risk are part of the Sprint 2 planning.
 
 ---
 

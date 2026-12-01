@@ -61,7 +61,7 @@ gantt
 
 | Phase | Planned | Actual |
 |---|---|---|
-| Sprint 1 | 37 | |
+| Sprint 1 | 37 | 23 |
 | Sprint 2 | 39 | |
 | Sprint 3 | 24 | |
 | Closure | 5 | |

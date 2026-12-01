@@ -27,12 +27,12 @@ Project planned and evaluated; the SEM03 database runs on a 3-instance CNPG clus
 | 1.3 | Timeline (Gantt) | 2 | Must | Done |
 | 1.4 | Risk analysis | 3 | Must | Done |
 | 1.5 | Evaluation: Kubernetes distribution, operator, migration tool, object store | 5 | Must | Done |
-| 1.6 | System design & architecture | 5 | Must | Open |
+| 1.6 | System design & architecture | 5 | Must | Carried over |
 | 1.7 | kind cluster with 3 worker nodes | 3 | Must | Done |
 | 1.8 | CNPG operator + Cluster manifest (1 primary, 2 replicas, anti-affinity) | 5 | Must | Done |
-| 1.9 | Schema import incl. pgvector; `06_tests.sql` passes on the cluster | 5 | Must | Open |
-| 1.10 | Self-hosted GitHub Actions runner | 3 | Must | Open |
-| 1.11 | Sprint 1 review | 1 | Must | Open |
+| 1.9 | Schema import incl. pgvector; `06_tests.sql` passes on the cluster | 5 | Must | Carried over |
+| 1.10 | Self-hosted GitHub Actions runner | 3 | Must | Carried over |
+| 1.11 | Sprint 1 review | 1 | Must | Done |
 
 ---
 
@@ -132,9 +132,28 @@ kubectl exec pg-shop-1 -c postgres -- psql -c "SELECT application_name, client_a
 
 ## Sprint Review
 
+**Points committed:** 37 / **Points completed:** 23
+
+The planning, the evaluation and the CNPG cluster are done. The sprint goal was not fully reached, because the schema is not yet imported into the cluster (1.9). After 14.11. I was absent and could not continue working on the project until the end of the sprint. I told the PM expert about this in advance, in feedback session 1.
+
+The stories 1.6, 1.9 and 1.10 (13 points) are carried over to Sprint 2. The review was held on 01.12., after the sprint end.
+
+The tests in this sprint already changed the plan. The cluster needs a 4th worker for G3, and replication has to be switched to synchronous for G2. Both go into the Sprint 2 planning.
+
 ---
 
 ## Burndown Chart
+
+```mermaid
+xychart-beta
+    title "Sprint 1 Burndown – Actual vs Ideal"
+    x-axis ["26.10.", "28.10.", "11.11.", "14.11.", "22.11."]
+    y-axis "Story Points Remaining" 0 --> 37
+    line [37, 35, 19, 14, 14]
+    line [37, 34, 15, 11, 0]
+```
+
+*Purple line: actual – Grey line: ideal*
 
 ---
 
@@ -142,6 +161,22 @@ kubectl exec pg-shop-1 -c postgres -- psql -c "SELECT application_name, client_a
 
 ### 😊 What went well
 
+**Testing early paid off**
+
+The kind and CNPG tests showed two problems that would have only come up in Sprint 2 or 3. Scaling to 4 instances does not work with 3 workers, and the default replication is asynchronous. Both were found while there was still time to change the plan.
+
+**Evaluation before building**
+
+Checking the tools first saved time later. I knew before the setup that pgvector needs superuser rights and that MinIO is no longer maintained.
+
 ### 😟 What did not go well
 
+**Sprint stopped after 14.11.**
+
+Because of my absence, almost no work was done in the second half of the sprint and 13 points are carried over. This makes Sprint 2 fuller than planned.
+
 ### 🚀 What to change
+
+**Plan absences and buffers**
+
+Absences have to be part of the sprint planning, and each sprint needs some buffer. The PM expert gave the same advice in feedback session 1.
