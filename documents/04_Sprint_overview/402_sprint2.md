@@ -24,7 +24,7 @@ The SEM03 database runs on the cluster, failover is proven and migrations are te
 |---|---|---|---|---|
 | 2.1 | Sprint 2 planning & risk review | 2 | Must | Done |
 | 1.9 | Schema import incl. pgvector; `06_tests.sql` passes on the cluster | 5 | Must | Done |
-| 1.6 | System design & architecture | 5 | Must | Open |
+| 1.6 | System design & architecture | 5 | Must | Done |
 | 2.2 | Failover test plan | 2 | Must | Open |
 | 2.4 | Python service on Kubernetes, connected via `-rw` | 5 | Must | Open |
 | 2.3 | Failover tests: primary pod deletion and node drain, test protocol | 8 | Must | Open |
@@ -137,6 +137,10 @@ ERROR:  cannot execute INSERT in a read-only transaction
 - In SEM03, `08_add_image_url.sql` was run by hand after the setup. Here it is part of the import order, and in 2.5 the order becomes the Flyway versions.
 - Replicas only accept reads, so the service has to write through `pg-shop-rw` and can only read through `pg-shop-ro` (G3).
 - After restarting Docker, all pods got new IP addresses and `pg-shop-1` stayed the primary. The cluster came back without any manual step.
+
+### 1.6 System Design
+
+Results: [3.2 System Design](../03_Project_overview/302_architecture_design.md#system-design). The design is based on the results of 1.7–1.9, for example the 4th worker for G3 and pgvector through the `Database` resource (R1).
 
 ---
 
