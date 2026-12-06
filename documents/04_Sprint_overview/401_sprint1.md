@@ -127,6 +127,7 @@ kubectl exec pg-shop-1 -c postgres -- psql -c "SELECT application_name, client_a
 - Pod IPs change when a pod is recreated, the service names stay the same. After a failover the application reconnects to `pg-shop-rw` without changes.
 - With 3 workers there is no free node for a 4th instance (G3), because the control plane does not run database pods. A test with `instances: 4` confirmed this. The 4th pod stayed `Pending` with the message `0/4 nodes are available: 1 node(s) had untolerated taint(s), 3 node(s) didn't match pod anti-affinity rules`. The kind cluster was therefore recreated with a 4th worker. After that, scaling from 3 to 4 instances took 43 s and back to 3 took 3 s.
 - Each instance stores its data on its own node (R9).
+- When the cluster was recreated, the first `kubectl apply` of the cluster manifest failed with `failed calling webhook "mcluster.cnpg.io" ... connection refused`. The operator pod was already running, but its webhook was not ready yet. Applying again 10 s later worked. The installation documentation (3.5) needs a wait after the operator install.
 
 ---
 

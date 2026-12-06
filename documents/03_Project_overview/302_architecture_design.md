@@ -15,7 +15,7 @@ Story 1.5. Each component is compared against criteria derived from the goals.
 
 | Criterion | kind | minikube | k3d |
 |---|---|---|---|
-| Several worker nodes on one laptop | Yes, each node is a Docker container | Yes (`--nodes`) | Yes, each node is a Docker container |
+| Several worker nodes on one device | Yes, each node is a Docker container | Yes (`--nodes`) | Yes, each node is a Docker container |
 | Kubernetes flavour | Upstream Kubernetes | Upstream Kubernetes | k3s (reduced distribution) |
 | Node drain for G2 | Yes | Yes | Yes |
 
@@ -57,13 +57,13 @@ Story 1.5. Each component is compared against criteria derived from the goals.
 
 GitHub-hosted runners cannot reach the local cluster (R2).
 
-| Criterion | Self-hosted runner on the laptop | Actions Runner Controller (runner pods in the cluster) | Manual migration Job |
+| Criterion | Self-hosted runner on my own device | Actions Runner Controller (runner pods in the cluster) | Manual migration Job |
 |---|---|---|---|
 | Reaches the cluster | Yes, via kubeconfig | Yes, from inside | Yes |
 | Automated after merge | Yes | Yes | No |
 | Setup effort | Low | Higher (controller, scale sets) | None |
 
-**Decision: self-hosted runner on the laptop.** It reaches the cluster with the least setup effort. Because the repository is public, it only runs after a merge to `main`, never on pull requests from others (R11).
+**Decision: self-hosted runner on my own device.** It reaches the cluster with the least setup effort. Because the repository is public, it only runs after a merge to `main`, never on pull requests from others (R11).
 
 ### Summary
 
