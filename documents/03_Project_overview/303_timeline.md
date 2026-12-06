@@ -28,8 +28,8 @@ gantt
 
     section Sprint 2
     2.1 Planning & risk review         :done, b0, 2026-12-01, 1d
-    1.9 Schema import & tests          :a9, after b0, 2d
-    1.6 System design                  :a6, after a9, 2d
+    1.9 Schema import & tests          :done, a9, 2026-12-06, 1d
+    1.6 System design                  :a6, 2026-12-04, 2d
     2.2 Failover test plan             :b1, after a6, 1d
     2.4 Python service on Kubernetes   :b3, after b1, 2d
     2.3 Failover tests                 :b2, after b3, 3d

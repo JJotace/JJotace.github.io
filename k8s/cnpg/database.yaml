@@ -1,0 +1,14 @@
+# smart_db managed by CNPG. pgvector needs superuser rights (R1), so the
+# operator creates the extension instead of a Flyway migration.
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: pg-shop-smart-db
+spec:
+  name: smart_db
+  owner: smart_user
+  cluster:
+    name: pg-shop
+  extensions:
+    - name: vector
+      ensure: present

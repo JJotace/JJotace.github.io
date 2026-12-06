@@ -23,7 +23,7 @@ The SEM03 database runs on the cluster, failover is proven and migrations are te
 | ID | Story | Points | Priority | Status |
 |---|---|---|---|---|
 | 2.1 | Sprint 2 planning & risk review | 2 | Must | Done |
-| 1.9 | Schema import incl. pgvector; `06_tests.sql` passes on the cluster | 5 | Must | Open |
+| 1.9 | Schema import incl. pgvector; `06_tests.sql` passes on the cluster | 5 | Must | Done |
 | 1.6 | System design & architecture | 5 | Must | Open |
 | 2.2 | Failover test plan | 2 | Must | Open |
 | 2.4 | Python service on Kubernetes, connected via `-rw` | 5 | Must | Open |
@@ -56,6 +56,87 @@ The stories are listed in the order they are worked on.
 | R2 | The runner moves to Sprint 3 together with the deploy pipeline. The PR pipeline in this sprint runs on GitHub-hosted runners and is not affected. |
 | R8 | Higher, because Sprint 3 now has 35 points over the holidays. G3 and G4 are reduced first. Scaling was already tested in 1.8, which makes 3.2 smaller. |
 | R12 | New. The delay from Sprint 1 leaves less time for Sprint 2 and 3. |
+
+### 1.9 Schema Import
+
+**Goal:** The SEM03 schema runs on the cluster with pgvector, and the SEM03 tests pass.
+
+**pgvector as app user (R1):** Before installing anything, `CREATE EXTENSION vector` was run as `smart_user`, the user the application and later Flyway connect with. The connection details come from the secret `pg-shop-app` that CNPG creates.
+
+```bash
+URI=$(kubectl get secret pg-shop-app -o jsonpath='{.data.uri}' | base64 -d)
+kubectl exec pg-shop-1 -c postgres -- psql "$URI" -c "SELECT current_user, usesuper FROM pg_user WHERE usename = current_user;"
+kubectl exec pg-shop-1 -c postgres -- psql "$URI" -c "CREATE EXTENSION vector;"
+```
+
+```
+ current_user | usesuper
+--------------+----------
+ smart_user   | f
+
+ERROR:  permission denied to create extension "vector"
+HINT:  Must be superuser to create this extension.
+```
+
+In `pg_available_extension_versions`, pgvector is listed with `trusted = f` and `superuser = t`. Only a superuser can install it, so a Flyway migration cannot do it.
+
+**Setup:** The operator installs pgvector with a `Database` resource, defined in [`k8s/cnpg/database.yaml`](https://github.com/JJotace/JJotace.github.io/blob/main/k8s/cnpg/database.yaml). The SEM03 scripts are copied unchanged to [`db/sem03/`](https://github.com/JJotace/JJotace.github.io/tree/main/db/sem03) and imported as `smart_user` in this order: schema, triggers, stored procedures, views, `image_url` column.
+
+```bash
+kubectl apply -f k8s/cnpg/database.yaml
+kubectl exec -i pg-shop-1 -c postgres -- psql "$URI" -v ON_ERROR_STOP=1 -f - < db/sem03/02_schema.sql
+# same for 03_triggers.sql, 04_stored_procedures.sql, 07_views.sql, 08_add_image_url.sql
+```
+
+The `Database` resource was applied after about one second, and `smart_user` can use the `vector` type afterwards. All scripts ran without errors.
+
+**Note:** The card data and the inventory seed (`05_seed_inventory.sql`) are imported together with the Python service in 2.4, because the card import also computes the embeddings.
+
+**Comparison with SEM03:**
+
+| Object | Defined in the SEM03 scripts | On the cluster |
+|---|---|---|
+| Tables | 9 | 9 |
+| Views | 6 | 6 |
+| Triggers | 5 | 5 |
+| Functions and procedures | 7 | 7 |
+
+**Tests:** `06_tests.sql` runs in its own transaction and ends with `ROLLBACK`, so no test data stays in the database.
+
+```bash
+kubectl exec -i pg-shop-1 -c postgres -- psql "$URI" -f - < db/sem03/06_tests.sql
+```
+
+```
+NOTICE:  TEST 1 PASSED: updated_at was updated
+NOTICE:  TEST 2 PASSED: price change logged correctly (45.00 -> 59.99, derived old_price matches)
+NOTICE:  TEST 3 PASSED: no price_history row for non-price update
+NOTICE:  TEST 4 PASSED: order 1 confirmed after payment
+NOTICE:  TEST 5 PASSED: purchase created order 2, inventory now 8
+NOTICE:  TEST 6 PASSED: purchase rejected, inventory unchanged at 1
+NOTICE:  TEST 7 PASSED: order 3 cancelled, stock restored to 10
+NOTICE:  TEST 8 PASSED: quantity 10 -> 15, no duplicate row
+NOTICE:  TEST 9 PASSED: bulk update applied to 2 entries (75.00 , 55.00), each logged once
+NOTICE:  TEST 10 PASSED: invalid entry rejected, both rows unchanged (20.00 , 30.00)
+```
+
+Afterwards `sets`, `cards` and `orders` contain 0 rows.
+
+**Replicas:** Both replicas have the same 9 tables without any extra step. A write on a replica is rejected.
+
+```bash
+kubectl exec pg-shop-2 -c postgres -- psql -d smart_db -c "INSERT INTO sets (id, name, release_date) VALUES (999, 'x', now());"
+```
+
+```
+ERROR:  cannot execute INSERT in a read-only transaction
+```
+
+**Findings:**
+- R1 is confirmed by the test. Extensions are managed by CNPG, and the Flyway migrations (2.5) must not contain `CREATE EXTENSION`. This also replaces `01_extensions.sql`.
+- In SEM03, `08_add_image_url.sql` was run by hand after the setup. Here it is part of the import order, and in 2.5 the order becomes the Flyway versions.
+- Replicas only accept reads, so the service has to write through `pg-shop-rw` and can only read through `pg-shop-ro` (G3).
+- After restarting Docker, all pods got new IP addresses and `pg-shop-1` stayed the primary. The cluster came back without any manual step.
 
 ---
 

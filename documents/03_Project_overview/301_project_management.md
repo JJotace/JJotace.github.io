@@ -37,7 +37,7 @@ Each component is tested in the sprint in which it is built. Test results and fi
 | 1.6 | System design & architecture | G1–G5 | 1 → 2 | 5 | Must | Open |
 | 1.7 | kind cluster with 3 worker nodes | G1 | 1 | 3 | Must | Done |
 | 1.8 | CNPG operator + Cluster manifest (1 primary, 2 replicas, anti-affinity) | G1 | 1 | 5 | Must | Done |
-| 1.9 | Schema import incl. pgvector; `06_tests.sql` passes on the cluster | G1 | 1 → 2 | 5 | Must | Open |
+| 1.9 | Schema import incl. pgvector; `06_tests.sql` passes on the cluster | G1 | 1 → 2 | 5 | Must | Done |
 | 1.10 | Self-hosted GitHub Actions runner | G5 | 1 → 3 | 3 | Must | Open |
 | 1.11 | Sprint 1 review | — | 1 | 1 | Must | Done |
 | 2.1 | Sprint 2 planning & risk review | — | 2 | 2 | Must | Done |
@@ -143,7 +143,7 @@ Probability and impact on a scale of 1 (low) to 5 (high).
 
 | ID | Risk | P | I | Mitigation |
 |---|---|---|---|---|
-| R1 | The CNPG app user is not a superuser, so `CREATE EXTENSION vector` inside a Flyway migration fails | 4 | 3 | Confirmed in the evaluation: pgvector needs superuser rights. CNPG creates the extension instead of a migration; verify in Story 1.9. |
+| R1 | The CNPG app user is not a superuser, so `CREATE EXTENSION vector` inside a Flyway migration fails | 4 | 3 | Confirmed in the evaluation and by a test in 1.9. CNPG creates the extension with a `Database` resource, so migrations do not need superuser rights. |
 | R2 | GitHub-hosted runners cannot reach the local kind cluster | 5 | 4 | Self-hosted runner on my own device (1.10). Fallback: run the migration Job manually; PR checks stay automated. |
 | R3 | The resources of my own device are not enough for 4 PostgreSQL instances plus object store | 2 | 4 | 64 GB RAM available; measure actual usage in Sprint 1. Fallback: cloud VM. |
 | R4 | No mature S3-compatible object store: MinIO's free edition is no longer maintained; the alternatives (RustFS, Garage, SeaweedFS) are younger or not documented for the Barman Cloud Plugin | 2 | 3 | Evaluated in Story 1.5: RustFS chosen, Garage as fallback. Test a backup early in Sprint 3 so a switch is still possible. |
