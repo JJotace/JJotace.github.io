@@ -1,0 +1,31 @@
+# Failover probe: writes a numbered row through pg-shop-rw every 0.1 s and
+# logs each attempt as ok or fail. Each write opens a new connection, like a
+# client that reconnects after an error.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: failover-probe
+spec:
+  restartPolicy: Never
+  containers:
+    - name: probe
+      image: ghcr.io/cloudnative-pg/postgresql:16.16-standard-trixie
+      env:
+        - name: URI
+          valueFrom:
+            secretKeyRef:
+              name: pg-shop-app
+              key: uri
+      command: ["bash", "-c"]
+      args:
+        - |
+          seq=0
+          while true; do
+            seq=$((seq + 1))
+            if out=$(timeout 2 psql "$URI?connect_timeout=1" -tAqc "INSERT INTO failover_probe (seq) VALUES ($seq)" 2>&1); then
+              echo "$(date +%T.%3N) $seq ok"
+            else
+              echo "$(date +%T.%3N) $seq fail ${out//$'\n'/ }"
+            fi
+            sleep 0.1
+          done

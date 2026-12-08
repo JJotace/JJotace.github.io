@@ -25,7 +25,7 @@ The SEM03 database runs on the cluster, failover is proven and migrations are te
 | 2.1 | Sprint 2 planning & risk review | 2 | Must | Done |
 | 1.9 | Schema import incl. pgvector; `06_tests.sql` passes on the cluster | 5 | Must | Done |
 | 1.6 | System design & architecture | 5 | Must | Done |
-| 2.2 | Failover test plan | 2 | Must | Open |
+| 2.2 | Failover test plan | 2 | Must | Done |
 | 2.4 | Python service on Kubernetes, connected via `-rw` | 5 | Must | Open |
 | 2.3 | Failover tests: primary pod deletion and node drain, test protocol | 8 | Must | Open |
 | 2.5 | Convert init scripts to Flyway migrations | 5 | Must | Open |
@@ -141,6 +141,16 @@ ERROR:  cannot execute INSERT in a read-only transaction
 ### 1.6 System Design
 
 Results: [3.2 System Design](../03_Project_overview/302_architecture_design.md#system-design). The design is based on the results of 1.7–1.9, for example the 4th worker for G3 and pgvector through the `Database` resource (R1).
+
+### 2.2 Failover Test Plan
+
+Results: [3.4 Test Concept](../03_Project_overview/304_test_concept.md). The test concept lists all tests T1–T16, with the results of T1–T4 from Sprint 1. The failover test plan defines the steps for T5–T9 and how downtime and lost writes are measured.
+
+The measuring probe was tested before the failover tests. Without a failover it wrote 119 rows in 15 s with no failed or lost writes. A made-up log with a gap and a missing row was analysed correctly (5.5 s downtime, 1 lost write).
+
+**Findings:**
+- One write including the new connection takes about 0.13 s. This is the resolution of the downtime measurement.
+- Deleting a replica pod does not keep it down, because Kubernetes recreates it. For T8 the replicas are fenced instead, which stops PostgreSQL but keeps the pods.
 
 ---
 

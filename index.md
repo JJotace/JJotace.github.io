@@ -18,7 +18,7 @@ All planning, backlog, sprint progress and decisions are documented on this site
 | Section | Contents |
 |---|---|
 | [2. Assignment](./documents/02_Assignment/) | Starting point, goals, scope, assessment criteria |
-| [3. Project Overview](./documents/03_Project_overview/) | Project management, evaluation and architecture, timeline |
+| [3. Project Overview](./documents/03_Project_overview/) | Project management, evaluation and architecture, timeline, test concept |
 | [4. Sprint Overview](./documents/04_Sprint_overview/) | Sprints 1–3 and closure: stories, outcomes, reviews, retrospectives; one-page summary per sprint |
 | [5. Handover](./documents/05_Handover/) | Installation, expert meetings, glossary, final reflection |
 

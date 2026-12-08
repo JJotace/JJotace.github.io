@@ -41,7 +41,7 @@ Each component is tested in the sprint in which it is built. Test results and fi
 | 1.10 | Self-hosted GitHub Actions runner | G5 | 1 → 3 | 3 | Must | Open |
 | 1.11 | Sprint 1 review | — | 1 | 1 | Must | Done |
 | 2.1 | Sprint 2 planning & risk review | — | 2 | 2 | Must | Done |
-| 2.2 | Failover test plan | G2 | 2 | 2 | Must | Open |
+| 2.2 | Failover test plan | G2 | 2 | 2 | Must | Done |
 | 2.3 | Failover tests: primary pod deletion and node drain, test protocol | G2 | 2 | 8 | Must | Open |
 | 2.4 | Python service on Kubernetes, connected via `-rw` | G2 | 2 | 5 | Must | Open |
 | 2.5 | Convert init scripts to Flyway migrations | G5 | 2 | 5 | Must | Open |

@@ -30,7 +30,7 @@ gantt
     2.1 Planning & risk review         :done, b0, 2026-12-01, 1d
     1.9 Schema import & tests          :done, a9, 2026-12-06, 1d
     1.6 System design                  :done, a6, 2026-12-06, 1d
-    2.2 Failover test plan             :b1, 2026-12-06, 1d
+    2.2 Failover test plan             :done, b1, 2026-12-06, 1d
     2.4 Python service on Kubernetes   :b3, after b1, 2d
     2.3 Failover tests                 :b2, after b3, 3d
     2.5 Flyway migrations              :b4, after b2, 2d
