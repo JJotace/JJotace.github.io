@@ -131,9 +131,9 @@ Story points use the Fibonacci sequence (1, 2, 3, 5, 8, 13) to express relative 
 
 | Sprint | Release | Value delivered |
 |---|---|---|
-| 1 | MVP — Minimal Viable Product | SEM03 database runs on a 3-instance CNPG cluster; all schema tests pass |
-| 2 | MLP — Minimum Lovable Product | Failover proven by test protocol; schema changes go through the pipeline |
-| 3 | MMP — Minimal Marketable Product | Read scaling and point-in-time recovery proven; documentation complete |
+| 1 | MVP — Minimum Viable Product | SEM03 database runs on a 3-instance CNPG cluster; all schema tests pass |
+| 2 | MLP — Minimum Lovable Product | Failover proven by test protocol; migrations tested in the PR pipeline |
+| 3 | MMP — Minimum Marketable Product | Schema changes go through the pipeline; read scaling and point-in-time recovery proven; documentation complete |
 
 ---
 
@@ -208,7 +208,7 @@ Sources for R4 and R6: [MinIO alternatives](https://vegardit.com/en/blog/minio-a
 
 ## Stakeholder Analysis
 
-| Name | Role | Attitude | Influence | Interest |
+| Name | Role | Involvement | Contribution | Main interest |
 |---|---|---|---|---|
 | Juan Cardoso | Student, development & documentation | High | Critical | Complete the project on time and meet all requirements |
 | Philip Stark | Technical coach | Medium | Supporting | Depth of the Kubernetes and CI/CD implementation |
@@ -224,7 +224,7 @@ Sources for R4 and R6: [MinIO alternatives](https://vegardit.com/en/blog/minio-a
 | MS Teams | Primary communication with both experts |
 | GitHub Pages | Documentation, backlog and sprint status — accessible to all parties |
 | GitHub repository | Commits, pull requests and pipeline runs as evidence of progress |
-| In person | Scheduled feedback sessions during class |
+| In person or MS Teams call | Scheduled feedback sessions |
 
 ---
 

@@ -39,6 +39,8 @@ Semester 3 produced a PostgreSQL 16 + pgvector database for a simulated Pokémon
 
 The < 60 s downtime target is an estimate; it is verified by measurement in Sprint 2. Rollback of a schema change is a forward fix (new migration), because Flyway Community has no undo.
 
+G1 was planned with 3 worker nodes. The cluster now has 4, because the test in [story 1.8](../04_Sprint_overview/401_sprint1.md#18-cnpg-cluster) showed that a 4th worker is needed to scale to 4 instances (G3).
+
 ---
 
 ## Out of Scope

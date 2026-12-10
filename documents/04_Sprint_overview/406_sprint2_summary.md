@@ -14,7 +14,7 @@ Full details: [4.2 Sprint 2](402_sprint2.md)
 
 ## Goal
 
-Failover is proven by test protocol and schema changes reach the cluster only through the pipeline (MLP).
+The SEM03 database runs on the cluster, failover is proven and migrations are tested in the PR pipeline (MLP).
 
 ## What was delivered
 

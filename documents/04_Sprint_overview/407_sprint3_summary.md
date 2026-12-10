@@ -14,7 +14,7 @@ Full details: [4.3 Sprint 3](403_sprint3.md)
 
 ## Goal
 
-Read scaling and point-in-time recovery are proven; installation documentation and reflection are complete (MMP).
+Schema changes reach the cluster only through the pipeline, read scaling and point-in-time recovery are proven, documentation is complete (MMP).
 
 ## What was delivered
 
