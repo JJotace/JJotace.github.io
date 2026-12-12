@@ -40,7 +40,7 @@ The stories are listed in the order they are worked on.
 
 ### 2.1 Sprint 2 Planning & Risk Review
 
-**Starting point:** Sprint 1 ended with 23 of 37 points. 1.6, 1.9 and 1.10 (13 points) were carried over, and work on the sprint starts one week late, on 01.12. Together with the original 39 points, that would be 52 points in less than three weeks.
+**Starting point:** Sprint 1 ended with 24 of 37 points. 1.6, 1.9 and 1.10 (13 points) were carried over, and work on the sprint starts one week late, on 01.12. Together with the original 39 points, that would be 52 points in less than three weeks.
 
 **Planning:** 1.9 comes first because everything else in this sprint needs the schema on the cluster. 1.6 follows, so the system design is based on the results of Sprint 1. The runner (1.10) is only needed for the deploy pipeline (2.7), so both move to Sprint 3. The theory (2.8) also moves to Sprint 3. Work is planned until 16.12., and 17.–19.12. is kept as a buffer. If the sprint is behind at feedback session 2 (14.12.), the PR pipeline (2.6) moves to Sprint 3 as well.
 

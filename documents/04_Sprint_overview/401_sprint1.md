@@ -133,11 +133,11 @@ kubectl exec pg-shop-1 -c postgres -- psql -c "SELECT application_name, client_a
 
 ## Sprint Review
 
-**Points committed:** 37 / **Points completed:** 23
+**Points committed:** 37 / **Points completed:** 24
 
 The planning, the evaluation and the CNPG cluster are done. The sprint goal was not fully reached, because the schema is not yet imported into the cluster (1.9). In the second half of the sprint I was absent and could not continue working on the project until the end of the sprint. I told the PM expert about this in advance, in feedback session 1 (16.11.).
 
-The stories 1.6, 1.9 and 1.10 (13 points) are carried over to Sprint 2. The review was held on 01.12., after the sprint end.
+The stories 1.6, 1.9 and 1.10 (13 points) are carried over to Sprint 2. The review (1.11) was held on 01.12., after the sprint end, and is counted in the 24 points.
 
 The tests in this sprint already changed the plan. The cluster needs a 4th worker for G3, and replication has to be switched to synchronous for G2. Both go into the Sprint 2 planning.
 
@@ -148,10 +148,10 @@ The tests in this sprint already changed the plan. The cluster needs a 4th worke
 ```mermaid
 xychart-beta
     title "Sprint 1 Burndown – Actual vs Ideal"
-    x-axis ["26.10.", "28.10.", "11.11.", "14.11.", "22.11."]
+    x-axis ["26.10.", "28.10.", "11.11.", "14.11.", "22.11.", "01.12."]
     y-axis "Story Points Remaining" 0 --> 37
-    line [37, 35, 19, 14, 14]
-    line [37, 34, 15, 11, 0]
+    line [37, 35, 19, 14, 14, 13]
+    line [37, 34, 15, 11, 0, 0]
 ```
 
 *Purple line: actual – Grey line: ideal*
