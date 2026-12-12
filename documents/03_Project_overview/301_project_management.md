@@ -213,7 +213,7 @@ Sources for R4 and R6: [MinIO alternatives](https://vegardit.com/en/blog/minio-a
 | Juan Cardoso | Student, development & documentation | High | Critical | Complete the project on time and meet all requirements |
 | Philip Stark | Technical coach | Medium | Supporting | Depth of the Kubernetes and CI/CD implementation |
 | Florian Huber | Project management coach | Medium | Supporting | Quality of the project management process |
-| TBZ | Assessment body | Low | Neutral | Student success in the programme |
+| TBZ | Assessment body | Low | Assessment | Student success in the programme |
 
 ---
 
