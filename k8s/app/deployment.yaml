@@ -1,0 +1,44 @@
+# Python shop service: semantic search and purchases, writes through pg-shop-rw.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: shop-service }
+  template:
+    metadata:
+      labels: { app: shop-service }
+    spec:
+      containers:
+        - name: shop-service
+          image: shop-service:2.4
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - { name: DB_HOST, valueFrom: { secretKeyRef: { name: pg-shop-app, key: host } } }
+            - { name: DB_PORT, valueFrom: { secretKeyRef: { name: pg-shop-app, key: port } } }
+            - { name: DB_NAME, valueFrom: { secretKeyRef: { name: pg-shop-app, key: dbname } } }
+            - { name: DB_USER, valueFrom: { secretKeyRef: { name: pg-shop-app, key: user } } }
+            - { name: DB_PASS, valueFrom: { secretKeyRef: { name: pg-shop-app, key: password } } }
+          # Ready only when the database answers.
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 5
+          # Restart only when the process hangs, not when the database is down (failover).
+          livenessProbe:
+            tcpSocket: { port: 8000 }
+            initialDelaySeconds: 30
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-service
+spec:
+  selector: { app: shop-service }
+  ports:
+    - port: 8000
+      targetPort: 8000

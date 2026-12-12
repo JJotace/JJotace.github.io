@@ -1,0 +1,22 @@
+# Imports sets and cards from app/data and computes the embeddings.
+# Can run again: existing rows are kept, embeddings are updated.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: import-cards
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: import
+          image: shop-service:2.4
+          imagePullPolicy: IfNotPresent
+          command: ["python", "import_cards.py"]
+          env:
+            - { name: DB_HOST, valueFrom: { secretKeyRef: { name: pg-shop-app, key: host } } }
+            - { name: DB_PORT, valueFrom: { secretKeyRef: { name: pg-shop-app, key: port } } }
+            - { name: DB_NAME, valueFrom: { secretKeyRef: { name: pg-shop-app, key: dbname } } }
+            - { name: DB_USER, valueFrom: { secretKeyRef: { name: pg-shop-app, key: user } } }
+            - { name: DB_PASS, valueFrom: { secretKeyRef: { name: pg-shop-app, key: password } } }
