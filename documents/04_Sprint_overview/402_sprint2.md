@@ -26,7 +26,7 @@ The SEM03 database runs on the cluster, failover is proven and migrations are te
 | 1.9 | Schema import incl. pgvector; `06_tests.sql` passes on the cluster | 5 | Must | Done |
 | 1.6 | System design & architecture | 5 | Must | Done |
 | 2.2 | Failover test plan | 2 | Must | Done |
-| 2.4 | Python service on Kubernetes, connected via `-rw` | 5 | Must | Open |
+| 2.4 | Python service on Kubernetes, connected via `-rw` | 5 | Must | Done |
 | 2.3 | Failover tests: primary pod deletion and node drain, test protocol | 8 | Must | Open |
 | 2.5 | Convert init scripts to Flyway migrations | 5 | Must | Open |
 | 2.6 | PR pipeline: migrations + tests against temporary PostgreSQL + pgvector | 8 | Must | Open |
@@ -151,6 +151,64 @@ The measuring probe was tested before the failover tests. Without a failover it 
 **Findings:**
 - One write including the new connection takes about 0.13 s. This is the resolution of the downtime measurement.
 - Deleting a replica pod does not keep it down, because Kubernetes recreates it. For T8 the replicas are fenced instead, which stops PostgreSQL but keeps the pods.
+
+### 2.4 Python Service on Kubernetes
+
+**Goal:** The SEM03 Python service runs in Kubernetes and writes through `pg-shop-rw`. The shop has its cards, embeddings and inventory.
+
+**Setup:** The service is copied from SEM03 to [`app/`](https://github.com/JJotace/JJotace.github.io/tree/main/app), together with the card data. `sync_prices.py` is left out because no goal needs it. Two changes in the Dockerfile:
+- PyTorch is installed as the CPU-only build. The default build includes CUDA and is several GB larger.
+- The embedding model is downloaded during the build, so a pod starts without internet access.
+
+The image is built in WSL and loaded into the kind nodes, because kind nodes cannot see images on the host.
+
+```bash
+docker build -t shop-service:2.4 app/
+kind load docker-image shop-service:2.4 --name sem04
+```
+
+Two manifests in [`k8s/app/`](https://github.com/JJotace/JJotace.github.io/tree/main/k8s/app):
+- `import-job.yaml` is a Job that imports the sets and cards and computes the embeddings.
+- `deployment.yaml` runs the service with one replica and a Service on port 8000.
+
+Both read the connection details from the secret `pg-shop-app`, so no password is in a manifest. The host in the secret is `pg-shop-rw`.
+
+```bash
+kubectl apply -f k8s/app/import-job.yaml
+kubectl exec -i pg-shop-1 -c postgres -- psql "$URI" -v ON_ERROR_STOP=1 -f - < db/sem03/05_seed_inventory.sql
+kubectl apply -f k8s/app/deployment.yaml
+```
+
+| Step | Result |
+|---|---|
+| Image build | 98 s, 2.26 GB (537 MB compressed). PyTorch is 983 MB, the model 94 MB |
+| Load into kind | 30 s, image on all 4 workers |
+| Card import Job | 8 s, 5 sets and 242 cards, all with a 384-dimension embedding |
+| Inventory seed | 424 rows, 1449 items. Both replicas have the same 424 rows |
+| Deployment | Ready after 7 s, 343 MB RAM |
+
+**Health checks:** `/health` opens a database connection. It is the readiness probe, so during a failover the pod only leaves the Service and is not restarted. The liveness probe only checks that port 8000 is open, so a database outage never restarts the service.
+
+**Tests:** The service was opened with `kubectl port-forward svc/shop-service 8000:8000`, and a test customer was created.
+
+```
+/search?q=fire dragon
+  71  Mega Charizard X ex  109/094  Ultra Rare                 distance 1.0742
+  62  Zacian               100/094  Illustration Rare          distance 1.0759
+  87  Mega Charizard X ex  125/094  Special Illustration Rare  distance 1.0767
+
+POST /purchase  quantity 1     {"status": "ok", "order_id": 4}
+POST /purchase  quantity 9999  {"error": "Insufficient stock: requested 9999, available 6 ..."}
+```
+
+- The semantic search finds Charizard for "fire dragon", although the words are not in the card name.
+- The purchase ran through `process_purchase`, the stock dropped from 7 to 6, and the order reached both replicas.
+- The second purchase was rejected by the stored procedure, and the stock stayed at 6.
+
+**Findings:**
+- **Slow pod stop.** Deleting the pod took 32.9 s. In a container, `python main.py` runs as process 1, and Linux does not apply the default action of `SIGTERM` to process 1. Kubernetes waited the full grace period of 30 s and then killed it. With a `SIGTERM` handler in `main.py`, the pod stops in 1.7 s, so every rollout is about 30 s faster.
+- **Placement.** The scheduler placed the service on `worker4`, the only node without a PostgreSQL instance. No resource requests are set, so a 4th instance (3.2) can still be placed there.
+- **Reconnect.** `main.py` opens a new connection for each request, so it should reach a new primary after a failover without changes. This is tested in T9 (2.3).
 
 ---
 

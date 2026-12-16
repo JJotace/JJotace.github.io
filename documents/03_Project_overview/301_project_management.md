@@ -43,7 +43,7 @@ Each component is tested in the sprint in which it is built. Test results and fi
 | 2.1 | Sprint 2 planning & risk review | — | 2 | 2 | Must | Done |
 | 2.2 | Failover test plan | G2 | 2 | 2 | Must | Done |
 | 2.3 | Failover tests: primary pod deletion and node drain, test protocol | G2 | 2 | 8 | Must | Open |
-| 2.4 | Python service on Kubernetes, connected via `-rw` | G2 | 2 | 5 | Must | Open |
+| 2.4 | Python service on Kubernetes, connected via `-rw` | G2 | 2 | 5 | Must | Done |
 | 2.5 | Convert init scripts to Flyway migrations | G5 | 2 | 5 | Must | Open |
 | 2.6 | PR pipeline: migrations + tests against temporary PostgreSQL + pgvector | G5 | 2 | 8 | Must | Open |
 | 2.7 | Deploy pipeline: migration Job before service rollout; broken-commit test | G5 | 2 → 3 | 5 | Must | Open |
