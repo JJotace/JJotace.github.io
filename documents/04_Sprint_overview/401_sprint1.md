@@ -160,24 +160,58 @@ xychart-beta
 
 ## Retrospective
 
+During the last semester project, I separated everything into three sprints, one for planning, one for executing and testing, and one for documenting and preparing the presentation. This time I changed things around, and every sprint includes planning, testing and documenting. This has helped me a lot while working, because I can now tell when something is not working before I am so deep into the project that any change stresses me out.
+
 ### 😊 What went well
 
-**Testing early paid off**
+**Testing early**
 
-The kind and CNPG tests showed two problems that would have only come up in Sprint 2 or 3. Scaling to 4 instances does not work with 3 workers, and the default replication is asynchronous. Both were found while there was still time to change the plan.
+Testing kind and CNPG helped me see a few problems that, otherwise, would have only come up in later sprints, and given me less time to adapt and change the project or system design on time. Scaling to 4 instances does not work with 3 workers, and the default replication is asynchronous, which is not what I want. I found out about both pretty early on, and they were easy to plan around.
 
 **Evaluation before building**
 
-Checking the tools first saved time later. I knew before the setup that pgvector needs superuser rights and that MinIO is no longer maintained.
+Checking every tool and comparing a few options did save me a bit of time later on. I got to find out that apparently pgvector needs superuser rights in order to work, and that MinIO, the object store I was initially considering for the backups, is no longer maintained, so it would not be a wise addition to the project. Once again, during my last semester project I really did not look for many different options or take a lot of time to consider why something else could be worth looking into or not, I kind of just made up my mind right away on what tools I wanted to use and just went for them. Here I tried to take another approach.
+
+**Errors written down with their message**
+
+The webhook error and the `Pending` 4th pod were recorded with the exact message and the fix. They became notes for the installation guide and input for the Sprint 2 planning.
+
+**A working base at the end**
+
+When I stopped on 14.11., the cluster was running with 3 instances on separate nodes and both replicas streaming. Sprint 2 could start from a working setup, even though the schema import was still missing.
 
 ### 😟 What did not go well
 
-**Sprint stopped after 14.11.**
+**Little working time in the sprint**
 
-Because of my absence, almost no work was done in the second half of the sprint and 13 points are carried over. This makes Sprint 2 fuller than planned.
+I tend to work in a few long sessions, instead of small, more frequent ones, which, considering I had an absence during the sprint, delayed my output by quite a bit, making me have to carry over 13 points to Sprint 2, which was already packed full enough before.
+
+**The sprint was planned too full**
+
+I planned 37 points for a sprint in which I knew I would be absent, without planning a buffer or taking it into serious consideration.
+
+**Progress not visible**
+
+Between 28.10. and 11.11. nothing was pushed. The planning documents were committed together on 11.11., leaving the experts a bit in the dark, without any updates to follow during this time.
+
+**Late review delayed Sprint 2**
+
+The review and the Sprint 2 planning were held on 01.12., more than a week after the sprint end. Work on Sprint 2 started one week late, and the delay carried on into Sprint 2.
 
 ### 🚀 What to change
 
 **Plan absences and buffers**
 
-Absences have to be part of the sprint planning, and each sprint needs some buffer. The PM expert gave the same advice in feedback session 1.
+Absences have to be part of the sprint planning, and each sprint needs some buffer. Florian, the PM expert, gave me the same advice in feedback session 1.
+
+**Build early in the sprint**
+
+Start the technical stories in the first week and write the documents alongside them, not before.
+
+**Commit in small steps**
+
+One story per commit, on the day it is done, so the progress is visible on the site.
+
+**Review on the last day**
+
+Hold the review and the next planning at the sprint end, so the next sprint starts on time.
