@@ -1,0 +1,616 @@
+23:34:37.893 1 ok
+23:34:38.030 2 ok
+23:34:38.165 3 ok
+23:34:38.301 4 ok
+23:34:38.439 5 ok
+23:34:38.579 6 ok
+23:34:38.710 7 ok
+23:34:38.845 8 ok
+23:34:38.979 9 ok
+23:34:39.113 10 ok
+23:34:39.246 11 ok
+23:34:39.381 12 ok
+23:34:39.529 13 ok
+23:34:39.663 14 ok
+23:34:39.794 15 ok
+23:34:39.928 16 ok
+23:34:40.060 17 ok
+23:34:40.192 18 ok
+23:34:40.325 19 ok
+23:34:40.465 20 ok
+23:34:40.600 21 ok
+23:34:40.744 22 ok
+23:34:40.878 23 ok
+23:34:41.011 24 ok
+23:34:41.146 25 ok
+23:34:41.285 26 ok
+23:34:41.427 27 ok
+23:34:41.561 28 ok
+23:34:41.705 29 ok
+23:34:41.849 30 ok
+23:34:41.989 31 ok
+23:34:42.129 32 ok
+23:34:42.262 33 ok
+23:34:42.403 34 ok
+23:34:42.539 35 ok
+23:34:42.676 36 ok
+23:34:42.810 37 ok
+23:34:42.947 38 ok
+23:34:43.103 39 ok
+23:34:43.246 40 ok
+23:34:43.381 41 ok
+23:34:43.514 42 ok
+23:34:43.654 43 ok
+23:34:43.791 44 ok
+23:34:43.925 45 ok
+23:34:44.063 46 ok
+23:34:44.202 47 ok
+23:34:44.346 48 ok
+23:34:44.482 49 ok
+23:34:44.616 50 ok
+23:34:44.750 51 ok
+23:34:44.886 52 ok
+23:34:45.024 53 ok
+23:34:45.157 54 ok
+23:34:45.291 55 ok
+23:34:45.429 56 ok
+23:34:45.565 57 ok
+23:34:45.699 58 ok
+23:34:45.836 59 ok
+23:34:45.974 60 ok
+23:34:46.111 61 ok
+23:34:46.246 62 ok
+23:34:46.379 63 ok
+23:34:46.518 64 ok
+23:34:46.653 65 ok
+23:34:46.800 66 ok
+23:34:46.948 67 ok
+23:34:47.093 68 ok
+23:34:47.242 69 ok
+23:34:47.395 70 ok
+23:34:47.537 71 ok
+23:34:47.683 72 ok
+23:34:47.834 73 ok
+23:34:47.980 74 ok
+23:34:48.159 75 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: FATAL:  the database system is shutting down
+23:34:48.296 76 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:34:48.424 77 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:34:48.547 78 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:34:49.672 79 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:34:50.798 80 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:34:53.551 81 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:34:54.682 82 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:34:55.805 83 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:34:56.929 84 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:34:58.052 85 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:34:59.177 86 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:00.301 87 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:01.427 88 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:02.550 89 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:03.676 90 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:04.813 91 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:05.949 92 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:07.074 93 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:08.214 94 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:09.344 95 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:10.469 96 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:11.591 97 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:12.721 98 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:13.852 99 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:14.976 100 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:16.100 101 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:17.224 102 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:18.177 103 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: No route to host 	Is the server running on that host and accepting TCP/IP connections?
+23:35:19.307 104 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:20.436 105 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:21.377 106 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: No route to host 	Is the server running on that host and accepting TCP/IP connections?
+23:35:22.513 107 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:25.080 108 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:26.020 109 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: No route to host 	Is the server running on that host and accepting TCP/IP connections?
+23:35:27.144 110 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:28.273 111 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:29.220 112 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: No route to host 	Is the server running on that host and accepting TCP/IP connections?
+23:35:30.345 113 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:31.470 114 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:32.421 115 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: No route to host 	Is the server running on that host and accepting TCP/IP connections?
+23:35:33.545 116 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:34.684 117 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:34.819 118 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:34.960 119 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:35.095 120 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:35.222 121 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:35.349 122 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:35.485 123 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:36.616 124 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:36.741 125 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:37.867 126 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:37.993 127 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:39.115 128 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:39.240 129 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:40.366 130 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:40.490 131 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:40.612 132 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:41.738 133 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:41.863 134 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:42.993 135 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:43.122 136 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:44.245 137 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:44.368 138 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:44.494 139 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:45.620 140 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:45.748 141 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:46.873 142 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:46.999 143 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:48.123 144 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:48.246 145 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:49.372 146 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:49.497 147 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:49.629 148 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:50.758 149 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:50.890 150 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:52.014 151 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:52.138 152 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:53.262 153 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:53.393 154 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:53.516 155 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:56.146 156 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:56.272 157 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:57.405 158 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:57.537 159 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:58.668 160 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:35:58.797 161 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:35:58.923 162 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:00.047 163 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:00.172 164 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:01.298 165 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:01.420 166 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:02.544 167 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:02.667 168 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:03.791 169 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:03.914 170 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:04.044 171 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:05.178 172 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:05.301 173 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:06.433 174 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:07.564 175 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:07.688 176 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:08.816 177 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:08.939 178 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:09.062 179 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:10.189 180 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:10.313 181 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:11.442 182 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:11.571 183 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:12.698 184 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:12.829 185 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:12.954 186 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:14.078 187 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:14.205 188 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:15.331 189 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:15.453 190 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:16.575 191 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:16.695 192 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:17.826 193 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:17.948 194 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:18.072 195 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:19.200 196 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:19.321 197 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:20.444 198 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:20.568 199 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:21.691 200 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:21.819 201 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:21.948 202 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:23.078 203 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:23.200 204 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:24.325 205 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:24.456 206 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:25.583 207 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:25.713 208 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:28.460 209 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:28.587 210 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:28.713 211 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:29.838 212 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:29.968 213 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:31.093 214 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:31.215 215 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:32.342 216 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:32.468 217 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:32.591 218 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:33.718 219 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:33.851 220 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:34.977 221 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:35.100 222 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:36.225 223 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:36.349 224 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:37.472 225 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:37.596 226 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:37.717 227 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:38.840 228 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:38.972 229 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:40.106 230 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:40.229 231 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:41.350 232 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:41.471 233 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:41.595 234 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:42.721 235 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:42.850 236 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:43.981 237 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:44.105 238 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:45.229 239 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:45.352 240 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:46.477 241 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:46.604 242 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:46.728 243 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:47.856 244 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:47.978 245 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:49.102 246 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:49.235 247 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:50.359 248 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:50.482 249 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:50.607 250 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:51.735 251 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:51.857 252 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:52.981 253 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:53.117 254 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:54.250 255 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:54.385 256 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:55.528 257 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:55.653 258 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:55.776 259 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:56.907 260 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:57.041 261 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:36:59.755 262 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:36:59.881 263 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:01.006 264 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:01.132 265 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:01.254 266 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:02.377 267 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:02.502 268 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:03.625 269 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:03.747 270 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:04.873 271 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:04.999 272 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:06.123 273 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:06.251 274 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:06.373 275 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:07.497 276 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:07.622 277 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:08.750 278 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:08.878 279 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:10.003 280 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:10.136 281 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:10.265 282 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:11.400 283 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:11.528 284 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:12.652 285 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:12.782 286 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:13.910 287 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:14.033 288 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:14.158 289 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:15.284 290 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:15.409 291 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:16.534 292 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:16.657 293 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:17.783 294 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:17.910 295 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:19.034 296 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:19.160 297 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:19.285 298 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:20.412 299 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:20.537 300 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:21.660 301 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:21.791 302 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:22.913 303 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:23.036 304 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:23.163 305 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:24.291 306 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:24.422 307 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:25.549 308 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:25.678 309 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:26.812 310 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:26.936 311 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:28.064 312 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:28.188 313 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:28.312 314 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:30.947 315 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:31.072 316 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:32.203 317 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:32.328 318 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:33.453 319 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:33.579 320 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:33.710 321 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:34.833 322 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:34.958 323 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:36.084 324 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:36.207 325 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:37.338 326 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:37.459 327 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:38.582 328 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:38.703 329 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:38.825 330 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:39.950 331 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:40.076 332 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:41.203 333 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:41.324 334 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:42.449 335 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:42.581 336 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:42.722 337 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:43.856 338 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:43.988 339 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:45.113 340 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:45.241 341 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:46.370 342 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:46.493 343 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:47.618 344 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:47.746 345 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:47.870 346 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:48.992 347 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:49.121 348 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:50.245 349 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:50.373 350 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:51.499 351 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:51.621 352 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:51.744 353 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:52.867 354 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:52.991 355 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:54.115 356 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:54.238 357 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:55.366 358 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:55.488 359 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:56.617 360 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:56.742 361 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:56.867 362 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:57.992 363 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:58.128 364 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:37:59.256 365 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:37:59.379 366 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:00.504 367 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:00.626 368 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:02.271 369 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:03.397 370 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:03.522 371 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:04.649 372 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:04.771 373 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:05.896 374 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:06.031 375 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:07.153 376 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:07.274 377 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:07.396 378 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:08.522 379 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:08.645 380 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:09.772 381 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:09.894 382 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:11.019 383 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:11.146 384 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:11.272 385 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:12.397 386 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:12.522 387 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:13.646 388 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:13.774 389 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:14.908 390 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:15.041 391 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:15.172 392 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:16.303 393 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:16.429 394 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:17.554 395 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:17.679 396 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:18.803 397 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:18.928 398 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:20.051 399 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:20.171 400 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:20.291 401 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:21.413 402 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:21.543 403 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:22.670 404 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:22.803 405 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:23.928 406 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:24.051 407 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:24.175 408 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:25.302 409 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:25.430 410 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:26.555 411 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:26.680 412 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:27.806 413 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:28.930 414 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:29.056 415 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:29.182 416 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:30.307 417 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:30.437 418 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:31.569 419 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:31.694 420 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:34.412 421 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:34.545 422 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:35.670 423 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:35.794 424 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:35.919 425 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:37.044 426 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:37.176 427 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:38.300 428 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:38.426 429 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:39.552 430 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:39.680 431 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:39.804 432 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:40.932 433 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:41.055 434 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:42.181 435 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:42.321 436 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:43.459 437 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:43.584 438 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:44.710 439 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:44.837 440 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:44.963 441 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:46.085 442 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:46.211 443 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:47.333 444 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:47.463 445 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:48.594 446 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:48.733 447 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:48.858 448 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:49.985 449 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:50.108 450 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:51.232 451 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:51.358 452 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:52.481 453 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:52.605 454 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:53.733 455 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:53.855 456 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:53.979 457 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:55.105 458 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:55.231 459 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:56.358 460 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:56.486 461 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:57.616 462 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:57.747 463 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:57.870 464 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:38:58.999 465 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:38:59.123 466 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:00.249 467 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:01.374 468 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:01.498 469 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:02.624 470 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:02.746 471 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:02.872 472 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:05.592 473 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:05.736 474 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:06.873 475 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:06.999 476 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:08.124 477 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:08.245 478 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:08.369 479 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:09.498 480 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:09.619 481 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:10.744 482 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:10.872 483 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:11.995 484 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:12.127 485 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:13.257 486 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:13.382 487 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:14.516 488 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:14.643 489 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:15.773 490 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:15.905 491 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:17.036 492 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:17.165 493 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:18.287 494 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:18.412 495 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:18.537 496 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:19.665 497 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:19.791 498 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:20.915 499 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:21.046 500 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:22.173 501 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:22.296 502 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:22.430 503 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:23.556 504 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:23.691 505 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:24.817 506 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:24.939 507 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:26.062 508 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:26.185 509 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:27.308 510 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:27.430 511 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:27.553 512 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:28.681 513 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:28.808 514 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:29.937 515 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:30.062 516 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:31.191 517 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:31.321 518 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:31.454 519 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:32.581 520 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:32.703 521 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:33.829 522 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:33.951 523 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:35.084 524 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:35.208 525 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:37.867 526 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:38.008 527 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:38.135 528 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:39.265 529 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:39.388 530 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:40.511 531 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:40.635 532 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:41.762 533 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:41.887 534 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:42.011 535 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:43.138 536 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:43.262 537 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:44.389 538 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:44.512 539 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:45.640 540 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:45.764 541 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:45.890 542 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:47.016 543 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:47.139 544 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:48.264 545 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:48.387 546 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:49.512 547 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:49.636 548 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:50.766 549 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:50.892 550 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:51.015 551 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:52.138 552 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:52.259 553 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:53.386 554 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:53.515 555 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:54.646 556 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:54.771 557 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:54.896 558 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:56.019 559 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:56.144 560 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:57.271 561 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:57.397 562 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:58.525 563 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:58.647 564 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:39:59.780 565 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:39:59.903 566 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:00.033 567 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:01.157 568 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:01.282 569 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:02.407 570 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:03.531 571 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:03.656 572 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:04.780 573 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:04.909 574 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:05.033 575 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:06.157 576 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:06.279 577 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:08.945 578 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:09.068 579 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:10.198 580 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:10.329 581 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:10.460 582 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:11.591 583 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:11.717 584 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:12.845 585 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:12.970 586 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:14.093 587 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:14.219 588 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:15.347 589 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:15.467 590 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:15.591 591 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:16.715 592 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:16.842 593 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:17.970 594 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:18.107 595 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:19.233 596 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:19.355 597 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:19.478 598 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:20.600 599 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:20.721 600 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:21.847 601 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:21.969 602 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:23.090 603 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:23.217 604 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:24.341 605 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:24.466 606 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:24.628 607 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:25.774 608 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:25.906 609 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:27.038 610 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:27.176 611 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:28.313 612 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:28.438 613 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:28.564 614 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+23:40:29.696 615 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+23:40:29.819 616 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?

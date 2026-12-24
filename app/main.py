@@ -2,7 +2,7 @@ import os
 import json
 import signal
 import sys
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 import psycopg2
 from sentence_transformers import SentenceTransformer
@@ -13,6 +13,8 @@ DB_CONFIG = {
     "dbname": os.getenv("DB_NAME", "smart_db"),
     "user": os.getenv("DB_USER", "smart_user"),
     "password": os.getenv("DB_PASS", "smart_pass"),
+    # Without a timeout, a connection attempt during a failover can hang for minutes.
+    "connect_timeout": 3,
 }
 
 print("Loading embedding model...")
@@ -183,4 +185,5 @@ if __name__ == "__main__":
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     port = 8000
     print(f"Starting service on port {port}")
-    HTTPServer(("0.0.0.0", port), Handler).serve_forever()
+    # One thread per request, so a slow database call does not block the health checks.
+    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()

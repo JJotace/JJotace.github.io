@@ -1,0 +1,284 @@
+12:20:06.865 1 ok
+12:20:06.995 2 ok
+12:20:07.126 3 ok
+12:20:07.254 4 ok
+12:20:07.384 5 ok
+12:20:07.514 6 ok
+12:20:07.644 7 ok
+12:20:07.775 8 ok
+12:20:07.904 9 ok
+12:20:08.033 10 ok
+12:20:08.163 11 ok
+12:20:08.292 12 ok
+12:20:08.422 13 ok
+12:20:08.551 14 ok
+12:20:08.679 15 ok
+12:20:08.808 16 ok
+12:20:08.937 17 ok
+12:20:09.066 18 ok
+12:20:09.196 19 ok
+12:20:09.326 20 ok
+12:20:09.455 21 ok
+12:20:09.585 22 ok
+12:20:09.715 23 ok
+12:20:09.844 24 ok
+12:20:09.973 25 ok
+12:20:10.103 26 ok
+12:20:10.232 27 ok
+12:20:10.361 28 ok
+12:20:10.493 29 ok
+12:20:10.622 30 ok
+12:20:10.751 31 ok
+12:20:10.880 32 ok
+12:20:11.011 33 ok
+12:20:11.140 34 ok
+12:20:11.271 35 ok
+12:20:11.401 36 ok
+12:20:11.531 37 ok
+12:20:11.661 38 ok
+12:20:11.789 39 ok
+12:20:11.918 40 ok
+12:20:12.051 41 ok
+12:20:12.180 42 ok
+12:20:12.309 43 ok
+12:20:12.437 44 ok
+12:20:12.567 45 ok
+12:20:12.696 46 ok
+12:20:12.826 47 ok
+12:20:12.955 48 ok
+12:20:13.083 49 ok
+12:20:13.211 50 ok
+12:20:13.339 51 ok
+12:20:13.466 52 ok
+12:20:13.595 53 ok
+12:20:13.724 54 ok
+12:20:13.853 55 ok
+12:20:13.980 56 ok
+12:20:14.108 57 ok
+12:20:14.237 58 ok
+12:20:14.368 59 ok
+12:20:14.498 60 ok
+12:20:14.637 61 ok
+12:20:14.766 62 ok
+12:20:14.897 63 ok
+12:20:15.027 64 ok
+12:20:15.158 65 ok
+12:20:15.292 66 ok
+12:20:15.421 67 ok
+12:20:15.552 68 ok
+12:20:15.681 69 ok
+12:20:15.808 70 ok
+12:20:15.939 71 ok
+12:20:16.069 72 ok
+12:20:16.199 73 ok
+12:20:16.334 74 ok
+12:20:16.466 75 ok
+12:20:16.597 76 ok
+12:20:16.726 77 ok
+12:20:16.855 78 ok
+12:20:17.005 79 ok
+12:20:17.145 80 ok
+12:20:17.279 81 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: FATAL:  the database system is shutting down
+12:20:17.399 82 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:17.521 83 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:17.643 84 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:17.762 85 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:17.882 86 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:18.011 87 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:18.135 88 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:18.257 89 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:18.484 90 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:18.606 91 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:18.730 92 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:18.852 93 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:18.974 94 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:19.099 95 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:19.223 96 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:19.355 97 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:19.479 98 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:19.602 99 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:19.727 100 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:19.853 101 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:19.976 102 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:20.100 103 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:20.222 104 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:20.344 105 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:20.465 106 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:20.587 107 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:20.707 108 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:20.828 109 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:20.948 110 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:21.068 111 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:21.188 112 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:21.308 113 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:21.428 114 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:22.550 115 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+12:20:22.672 116 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:23.794 117 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+12:20:23.915 118 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:24.035 119 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: Connection refused 	Is the server running on that host and accepting TCP/IP connections?
+12:20:25.157 120 fail psql: error: connection to server at "pg-shop-rw.default" (10.96.11.118), port 5432 failed: timeout expired
+12:20:25.750 121 ok
+12:20:25.883 122 ok
+12:20:26.018 123 ok
+12:20:26.149 124 ok
+12:20:26.282 125 ok
+12:20:26.412 126 ok
+12:20:26.547 127 ok
+12:20:26.682 128 ok
+12:20:26.813 129 ok
+12:20:26.943 130 ok
+12:20:27.076 131 ok
+12:20:27.208 132 ok
+12:20:27.340 133 ok
+12:20:27.474 134 ok
+12:20:27.604 135 ok
+12:20:27.737 136 ok
+12:20:27.872 137 ok
+12:20:28.004 138 ok
+12:20:28.138 139 ok
+12:20:28.269 140 ok
+12:20:28.397 141 ok
+12:20:28.527 142 ok
+12:20:28.657 143 ok
+12:20:28.790 144 ok
+12:20:28.922 145 ok
+12:20:29.053 146 ok
+12:20:29.187 147 ok
+12:20:29.319 148 ok
+12:20:29.449 149 ok
+12:20:29.581 150 ok
+12:20:29.714 151 ok
+12:20:29.847 152 ok
+12:20:29.980 153 ok
+12:20:30.115 154 ok
+12:20:30.247 155 ok
+12:20:30.377 156 ok
+12:20:30.507 157 ok
+12:20:30.637 158 ok
+12:20:30.769 159 ok
+12:20:30.902 160 ok
+12:20:31.037 161 ok
+12:20:31.166 162 ok
+12:20:31.299 163 ok
+12:20:31.427 164 ok
+12:20:31.555 165 ok
+12:20:31.684 166 ok
+12:20:31.817 167 ok
+12:20:31.949 168 ok
+12:20:32.079 169 ok
+12:20:32.211 170 ok
+12:20:32.345 171 ok
+12:20:32.477 172 ok
+12:20:32.606 173 ok
+12:20:32.734 174 ok
+12:20:32.867 175 ok
+12:20:32.999 176 ok
+12:20:33.127 177 ok
+12:20:33.256 178 ok
+12:20:33.385 179 ok
+12:20:33.514 180 ok
+12:20:33.646 181 ok
+12:20:33.781 182 ok
+12:20:33.912 183 ok
+12:20:34.042 184 ok
+12:20:34.174 185 ok
+12:20:34.306 186 ok
+12:20:34.441 187 ok
+12:20:34.575 188 ok
+12:20:34.706 189 ok
+12:20:34.837 190 ok
+12:20:34.966 191 ok
+12:20:35.102 192 ok
+12:20:35.240 193 ok
+12:20:35.368 194 ok
+12:20:35.496 195 ok
+12:20:35.625 196 ok
+12:20:35.763 197 ok
+12:20:35.894 198 ok
+12:20:36.025 199 ok
+12:20:36.159 200 ok
+12:20:36.289 201 ok
+12:20:36.420 202 ok
+12:20:36.552 203 ok
+12:20:36.689 204 ok
+12:20:36.819 205 ok
+12:20:36.950 206 ok
+12:20:37.081 207 ok
+12:20:37.209 208 ok
+12:20:37.340 209 ok
+12:20:37.469 210 ok
+12:20:37.600 211 ok
+12:20:37.730 212 ok
+12:20:37.866 213 ok
+12:20:37.997 214 ok
+12:20:38.126 215 ok
+12:20:38.256 216 ok
+12:20:38.385 217 ok
+12:20:38.515 218 ok
+12:20:38.646 219 ok
+12:20:38.776 220 ok
+12:20:38.909 221 ok
+12:20:39.040 222 ok
+12:20:39.170 223 ok
+12:20:39.302 224 ok
+12:20:39.434 225 ok
+12:20:39.563 226 ok
+12:20:39.691 227 ok
+12:20:39.822 228 ok
+12:20:39.953 229 ok
+12:20:40.083 230 ok
+12:20:40.211 231 ok
+12:20:40.341 232 ok
+12:20:40.474 233 ok
+12:20:40.607 234 ok
+12:20:40.737 235 ok
+12:20:40.867 236 ok
+12:20:40.999 237 ok
+12:20:41.132 238 ok
+12:20:41.261 239 ok
+12:20:41.391 240 ok
+12:20:41.522 241 ok
+12:20:41.652 242 ok
+12:20:41.780 243 ok
+12:20:41.913 244 ok
+12:20:42.042 245 ok
+12:20:42.176 246 ok
+12:20:42.317 247 ok
+12:20:42.447 248 ok
+12:20:42.579 249 ok
+12:20:42.714 250 ok
+12:20:42.845 251 ok
+12:20:42.976 252 ok
+12:20:43.107 253 ok
+12:20:43.239 254 ok
+12:20:43.370 255 ok
+12:20:43.502 256 ok
+12:20:43.631 257 ok
+12:20:43.766 258 ok
+12:20:43.899 259 ok
+12:20:44.030 260 ok
+12:20:44.169 261 ok
+12:20:44.314 262 ok
+12:20:44.443 263 ok
+12:20:44.580 264 ok
+12:20:44.713 265 ok
+12:20:44.843 266 ok
+12:20:44.976 267 ok
+12:20:45.115 268 ok
+12:20:45.245 269 ok
+12:20:45.377 270 ok
+12:20:45.508 271 ok
+12:20:45.643 272 ok
+12:20:45.778 273 ok
+12:20:45.908 274 ok
+12:20:46.037 275 ok
+12:20:46.178 276 ok
+12:20:46.313 277 ok
+12:20:46.442 278 ok
+12:20:46.578 279 ok
+12:20:46.714 280 ok
+12:20:46.847 281 ok
+12:20:46.977 282 ok
+12:20:47.114 283 ok
+12:20:47.248 284 ok

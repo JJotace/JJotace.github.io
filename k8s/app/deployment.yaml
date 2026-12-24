@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: shop-service
-          image: shop-service:2.4
+          image: shop-service:1.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000

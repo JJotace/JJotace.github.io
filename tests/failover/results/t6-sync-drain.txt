@@ -1,0 +1,7 @@
+node/sem04-worker2 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-vzwjg, kube-system/kube-proxy-gfst2
+evicting pod default/pg-shop-1
+error when evicting pods/"pg-shop-1" -n "default" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod default/pg-shop-1
+pod/pg-shop-1 evicted
+node/sem04-worker2 drained

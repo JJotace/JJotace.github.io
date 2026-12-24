@@ -1,0 +1,27 @@
+# Service probe (T9): calls /health of the shop service every 0.1 s and logs
+# each attempt as ok or fail, in the same format as the failover probe.
+# /health opens a new database connection through pg-shop-rw.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: service-probe
+spec:
+  restartPolicy: Never
+  containers:
+    - name: probe
+      image: shop-service:1.0
+      imagePullPolicy: IfNotPresent
+      command: ["python", "-u", "-c"]
+      args:
+        - |
+          import time, datetime, urllib.request
+          seq = 0
+          while True:
+              seq += 1
+              ts = lambda: datetime.datetime.now().strftime("%H:%M:%S.%f")[:-3]
+              try:
+                  urllib.request.urlopen("http://shop-service:8000/health", timeout=2).read()
+                  print(f"{ts()} {seq} ok")
+              except Exception as e:
+                  print(f"{ts()} {seq} fail {e}")
+              time.sleep(0.1)

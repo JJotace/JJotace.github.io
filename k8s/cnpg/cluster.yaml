@@ -22,6 +22,14 @@ spec:
     topologyKey: kubernetes.io/hostname
     podAntiAffinityType: required
 
+  # Synchronous replication (2.3): every commit waits for at least one replica.
+  # With dataDurability: required, writes pause when no replica can confirm.
+  postgresql:
+    synchronous:
+      method: any
+      number: 1
+      dataDurability: required
+
   storage:
     size: 1Gi
 

@@ -32,7 +32,7 @@ gantt
     1.6 System design                  :done, a6, 2026-12-06, 1d
     2.2 Failover test plan             :done, b1, 2026-12-06, 1d
     2.4 Python service on Kubernetes   :done, b3, 2026-12-12, 1d
-    2.3 Failover tests                 :b2, after b3, 3d
+    2.3 Failover tests                 :done, b2, 2026-12-24, 1d
     2.5 Flyway migrations              :b4, after b2, 2d
     Feedback session 2                 :milestone, 2026-12-14, 0d
     2.6 PR pipeline                    :b5, 2026-12-14, 3d

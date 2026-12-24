@@ -1,0 +1,9 @@
+node/sem04-worker3 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-rx7qd, kube-system/kube-proxy-pzp6d
+evicting pod default/pg-shop-2
+evicting pod cnpg-system/cnpg-controller-manager-599d69f6f9-h76wf
+error when evicting pods/"pg-shop-2" -n "default" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/cnpg-controller-manager-599d69f6f9-h76wf evicted
+evicting pod default/pg-shop-2
+pod/pg-shop-2 evicted
+node/sem04-worker3 drained

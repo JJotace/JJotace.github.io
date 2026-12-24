@@ -1,0 +1,16 @@
+# Runs the CNPG operator with 2 replicas on different nodes (2.3).
+# Only the leader works, the other waits for the leader election lease.
+# Apply after installing or upgrading the operator, because the release
+# manifest resets the Deployment to 1 replica:
+#   kubectl -n cnpg-system patch deployment cnpg-controller-manager --patch-file k8s/cnpg/operator-ha-patch.yaml
+spec:
+  replicas: 2
+  template:
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: cloudnative-pg
+              topologyKey: kubernetes.io/hostname
