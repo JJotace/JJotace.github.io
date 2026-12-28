@@ -27,10 +27,10 @@ The SEM03 database runs on the cluster, failover is proven and migrations are te
 | 1.6 | System design & architecture | 5 | Must | Done |
 | 2.2 | Failover test plan | 2 | Must | Done |
 | 2.4 | Python service on Kubernetes, connected via `-rw` | 5 | Must | Done |
-| 2.3 | Failover tests: primary pod deletion and node drain, test protocol | 8 | Must | Done |
-| 2.5 | Convert init scripts to Flyway migrations | 5 | Must | Open |
-| 2.6 | PR pipeline: migrations + tests against temporary PostgreSQL + pgvector | 8 | Must | Open |
-| 2.9 | Sprint 2 review | 1 | Must | Open |
+| 2.3 | Failover tests: primary pod deletion and node drain, test protocol | 8 | Must | Carried over |
+| 2.5 | Convert init scripts to Flyway migrations | 5 | Must | Carried over |
+| 2.6 | PR pipeline: migrations + tests against temporary PostgreSQL + pgvector | 8 | Must | Carried over |
+| 2.9 | Sprint 2 review | 1 | Must | Done |
 
 The stories are listed in the order they are worked on.
 
@@ -210,126 +210,30 @@ POST /purchase  quantity 9999  {"error": "Insufficient stock: requested 9999, av
 - **Placement.** The scheduler placed the service on `worker4`, the only node without a PostgreSQL instance. No resource requests are set, so a 4th instance (3.2) can still be placed there.
 - **Reconnect.** `main.py` opens a new connection for each request, so it should reach a new primary after a failover without changes. This is tested in T9 (2.3).
 
-### 2.3 Failover Tests
-
-**Goal:** Measure downtime and lost writes when the primary fails, first with asynchronous and then with synchronous replication (G2). The steps are in the [failover test plan](../03_Project_overview/304_test_concept.md#failover-test-plan).
-
-**Setup:** One script per test in [`tests/failover/`](https://github.com/JJotace/JJotace.github.io/tree/main/tests/failover). Each script waits for 3 ready instances, empties the probe table, starts the probe, causes the failure and analyses the log. The logs of all runs are in `tests/failover/results/`.
-
-```bash
-bash tests/failover/t5_delete_primary.sh t5-async-1
-bash tests/failover/t6_drain_node.sh t6-async
-bash tests/failover/t7_stop_node.sh t7-async-kill kill
-bash tests/failover/t8_fence_replicas.sh t8-sync 30
-bash tests/failover/t9_service_failover.sh t9-after-fix
-```
-
-For the synchronous runs, `k8s/cnpg/cluster.yaml` got the block from the test plan. CNPG applied it without a restart.
-
-```
-SHOW synchronous_standby_names;   ANY 1 ("pg-shop-1","pg-shop-3","pg-shop-2")
-pg_stat_replication:              pg-shop-3 | quorum
-                                  pg-shop-1 | quorum
-```
-
-**Results (24.12.):**
-
-| Test | Replication | Runs | Downtime | Lost writes |
-|---|---|---|---|---|
-| T5 Delete the primary pod | async | 3 | 5.7 / 5.7 / 5.7 s | 0 |
-| T5 Delete the primary pod | sync | 3 | 7.0 / 7.3 / 6.5 s | 0 |
-| T6 Drain the node of the primary | async | 1 | 5.6 s | 0 |
-| T6 Drain the node of the primary | sync | 3 | 13.9 / 13.5 / 8.6 s | 0 |
-| T7 `docker stop` of the node | async | 1 | 66.9 s | 0 |
-| T7 `docker kill` of the node | async | 1 | 79.2 s | 0 |
-| T7 `docker stop`, single operator pod on the same node | sync | 1 | no failover for over 5 min | – |
-| T7 `docker stop` of the node | sync | 1 | 56.7 s | 0 |
-| T7 `docker kill`, operator leader on the same node | sync | 1 | 82.4 s | 0 |
-| T8 Fence both replicas for 30 s | sync | 1 | 32.0 s | 0 |
-| T9 Shop service during T5, image 2.4 | sync | 1 | over 60 s, pod restarted | – |
-| T9 Shop service during T5, image 1.0 | sync | 1 | 5.2 s | – |
-
-**T5:** Times in UTC. CNPG noticed the deleted primary and promoted a replica within about 1.5 s. The rest of the downtime is the time until `pg-shop-rw` points to the new primary and new connections reach it.
-
-```
-23:17:34.643  last ok write
-23:17:34.77   operator: Current primary isn't healthy, initiating a failover
-23:17:35.02   operator: Failing over from pg-shop-2 to pg-shop-1
-23:17:36.11   operator: Setting primary label
-23:17:40.313  first ok write
-```
-
-**T6:** The drain did not stop the primary at once. CNPG protects it with the PodDisruptionBudget `pg-shop-primary`, so the eviction was refused until the operator had moved the primary to another node. This is a planned switchover, not a failover.
-
-```
-error when evicting pods/"pg-shop-1" -n "default" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
-SwitchingOver   Current primary is running on unschedulable node sem04-worker2, switching over from pg-shop-1 to pg-shop-2
-```
-
-The evicted instance stayed `Pending` until the node was uncordoned, because its data is on the local disk of that node (R9). After the uncordon it was a replica again within 16 s.
-
-```
-0/5 nodes are available: 1 node(s) had untolerated taint(s), 1 node(s) were unschedulable, 3 node(s) didn't match PersistentVolume's node affinity.
-```
-
-With synchronous replication, T6 took 8.6–13.9 s instead of 5.6 s, but it still passed. At the end of each outage, one or two writes ran into the 2 s timeout of the probe without an error message and were still stored in the table, so they were probably waiting for a replica to confirm them. Why connections were refused for 5–10 s before that is not clear yet.
-
-**T7:** Times in UTC. Kubernetes marked the stopped node `NotReady` only after about 55 s. CNPG started the failover 4 s later. Almost all of the downtime is the time Kubernetes needs to notice a lost node, so 3 of 4 valid runs are above the 60 s target.
-
-```
-23:23:27.0  docker stop sem04-worker3
-23:24:22    Node sem04-worker3 status is now: NodeNotReady
-23:24:26    Failing over from pg-shop-2 to pg-shop-1
-23:24:33.8  first ok write
-```
-
-In the first synchronous run, the only operator pod was on the stopped node together with the primary, so no failover started. Kubernetes moves pods away from an unreachable node only after 5 minutes, and for over 5 minutes no write succeeded. The CNPG documentation allows more than one operator replica, because the operator uses leader election ([installation](https://cloudnative-pg.io/docs/1.30/installation_upgrade/)). [`k8s/cnpg/operator-ha-patch.yaml`](https://github.com/JJotace/JJotace.github.io/blob/main/k8s/cnpg/operator-ha-patch.yaml) now runs 2 replicas on different nodes. The rerun with `docker kill` and the operator leader on the node of the primary:
-
-```
-12:04:48    docker kill sem04-worker3 (primary pg-shop-2 and operator leader)
-12:05:05    second operator pod: Successfully acquired lease
-12:05:43    Current primary isn't healthy, initiating a failover
-12:06:10.8  first ok write
-```
-
-The second operator pod took over after 17 s, before Kubernetes had noticed the lost node, so it added no downtime. From the start of the failover to the first ok write it took 27 s, compared with 8 s in the asynchronous `docker stop` run above. The reason is not clear yet.
-
-**T8:** Times in UTC. Fencing stops PostgreSQL on both replicas while the pods keep running. The primary then had no replica to confirm a commit, so writes did not fail but waited (`wait_event = SyncRep`). After the fencing was lifted, writes continued without manual steps.
-
-```
-12:08:04.1  fence pg-shop-2 and pg-shop-3
-12:08:14    pg_stat_replication: 0 rows, 5 sessions waiting for SyncRep
-12:08:35    15 sessions waiting
-12:08:35.6  fencing lifted
-12:08:36.3  first ok write
-```
-
-The probe gives up after 2 s, so it logged all 15 writes as failed. Afterwards all 15 were in the table, because the primary had already committed them and only the confirmation from a replica was missing. A client cannot tell such a write from one that never happened, so it must be able to repeat a write without creating a duplicate. `analyze.sh` now also counts these writes.
-
-**T9:** Times in UTC. [`service-probe.yaml`](https://github.com/JJotace/JJotace.github.io/blob/main/tests/failover/service-probe.yaml) calls `/health` of the shop service every 0.1 s. `/health` opens a new database connection through `pg-shop-rw`. With image 2.4 the service did not recover by itself:
-
-```
-12:09:50.2  HTTP 500             database refuses connections during the failover (expected)
-12:09:53.1  timed out            one connection attempt hangs and blocks the single-threaded server
-12:10:07.9  Connection refused   readiness probe failed, pod removed from the Service
-            Container shop-service failed liveness probe, will be restarted
-```
-
-The new primary was ready after a few seconds, but `psycopg2.connect()` had no timeout, and the server handles one request at a time. The fix in `app/main.py` is `connect_timeout: 3` and `ThreadingHTTPServer`. The image was rebuilt as `shop-service:1.0` (build 112 s, `kind load` 32 s). The same test then took 5.2 s without a restart.
-
-**Findings:**
-- **Asynchronous replication lost no writes,** even with `docker kill`. This does not prove that it is safe. The probe writes only one row about every 0.13 s, so a crash has to hit the short moment before a write reaches a replica. Under higher load this is more likely.
-- **Synchronous replication did not make writes measurably slower** (134–139 ms per write in both modes). Each interval includes the 0.1 s pause and a new connection, so a difference of a few milliseconds is not visible. It made failovers slower, in T6 by 3–8 s.
-- **The first measurement was invalid.** It started right after the cluster restart, before the cluster DNS was ready, so the probe table was not emptied. The scripts now wait for the DNS and stop if the table is not empty.
-- **`analyze.sh` measured from the first to the last failed write.** In one T5 run there was a second short outage 15 s after the failover, so it reported 21.4 s instead of 5.7 s. It now reports each outage separately, and the downtime is the longest one.
-
 ---
 
 ## Sprint Review
 
+**Points committed:** 41 / **Points completed:** 20
+
+The schema is on the cluster, the Python service runs on Kubernetes and the failover test plan is written. The sprint goal was not reached, because the failover tests (2.3), the Flyway migrations (2.5) and the PR pipeline (2.6) were not done by the sprint end. By 16.12., when the work was planned to be finished, only 2.4 was done, so the cut line from the planning applied. 2.3, 2.5 and 2.6 (21 points) are carried over to Sprint 3.
+
+2.3 was finished on 24.12., after the sprint end, and is counted in Sprint 3. This review was held on 27.12. and is counted in the 20 points, like the Sprint 1 review. Feedback session 2 was a written status update to both experts via Teams on 16.12.
+
 ---
 
 ## Burndown Chart
+
+```mermaid
+xychart-beta
+    title "Sprint 2 Burndown – Actual vs Ideal"
+    x-axis ["23.11.", "01.12.", "06.12.", "08.12.", "16.12.", "20.12.", "27.12."]
+    y-axis "Story Points Remaining" 0 --> 41
+    line [41, 39, 29, 27, 22, 22, 21]
+    line [41, 29, 21, 18, 6, 0, 0]
+```
+
+*Purple line: actual – Grey line: ideal*
 
 ---
 
@@ -337,6 +241,38 @@ The new primary was ready after a few seconds, but `psycopg2.connect()` had no t
 
 ### 😊 What went well
 
+**The tests helped find problems**
+
+The failover tests showed two problems I would not have noticed otherwise. The CNPG operator ran as a single pod, so when its node went down together with the primary, there was no failover for over 5 minutes. The Python service blocked on one hanging database connection until Kubernetes restarted it. Both are fixed now, and the reruns show that the fixes work.
+
+**Scripts instead of manual steps**
+
+Every test is a script that checks the cluster first, runs the test and analyses the log. When a result looked strange I could run the test again in a few minutes, like T6 with synchronous replication, which I ran three times.
+
+**Failed runs are documented too**
+
+The first measurement was invalid and `analyze.sh` had a bug. Both are in the test protocol with the reason and the fix, so the results can be trusted.
+
 ### 😟 What did not go well
 
+**Behind the plan again**
+
+The sprint started one week late because of the late Sprint 1 review, and I never really caught up. The PR pipelines or the Flyway migration was not started at all. During the Christmas season it is a little hard to sit down and work on a project when you are visiting or have family or friends over. Such things do happen in projects though, and I am confident that after this sprint I will still manage to close everything in time without issues.
+
+**2.3 was bigger than planned**
+
+I planned 8 points for the failover tests. In the end they also included setting up a second operator replica, rewriting `analyze.sh`, fixing the Python service and building a new image, which took me a lot longer than planned, so between already being late, busy and the tests not working, everything was a mess.
+
+**Unexpected injury**
+
+I have injured my wrist, which on top of everything else, makes me slower at working and makes me hate being on my desk lately. I have been wearing a wrist brace for weeks now, and during at least one of them I could not comfortably hold a mouse or type. It is getting better slowly, but it just adds onto everything else, and does not help with the stress.
+
 ### 🚀 What to change
+
+**Cut Sprint 3 in the planning**
+
+Sprint 3 already had 35 points over the holidays and now is getting another 13. G5 has priority, so G3 and G4 are reduced first, but I would rather be able to finish everything I had planned.
+
+**Plan time for fixes in test stories**
+
+A test story should include time to fix what the test finds, not only to run the test.

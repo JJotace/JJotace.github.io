@@ -42,13 +42,13 @@ Each component is tested in the sprint in which it is built. Test results and fi
 | 1.11 | Sprint 1 review | — | 1 | 1 | Must | Done |
 | 2.1 | Sprint 2 planning & risk review | — | 2 | 2 | Must | Done |
 | 2.2 | Failover test plan | G2 | 2 | 2 | Must | Done |
-| 2.3 | Failover tests: primary pod deletion and node drain, test protocol | G2 | 2 | 8 | Must | Done |
+| 2.3 | Failover tests: primary pod deletion and node drain, test protocol | G2 | 2 → 3 | 8 | Must | Done |
 | 2.4 | Python service on Kubernetes, connected via `-rw` | G2 | 2 | 5 | Must | Done |
-| 2.5 | Convert init scripts to Flyway migrations | G5 | 2 | 5 | Must | Open |
-| 2.6 | PR pipeline: migrations + tests against temporary PostgreSQL + pgvector | G5 | 2 | 8 | Must | Open |
+| 2.5 | Convert init scripts to Flyway migrations | G5 | 2 → 3 | 5 | Must | Open |
+| 2.6 | PR pipeline: migrations + tests against temporary PostgreSQL + pgvector | G5 | 2 → 3 | 8 | Must | Open |
 | 2.7 | Deploy pipeline: migration Job before service rollout; broken-commit test | G5 | 2 → 3 | 5 | Must | Open |
 | 2.8 | Theory: replication, failover, migrations | G2, G5 | 2 → 3 | 3 | Must | Open |
-| 2.9 | Sprint 2 review | — | 2 | 1 | Must | Open |
+| 2.9 | Sprint 2 review | — | 2 | 1 | Must | Done |
 | 3.1 | Sprint 3 planning & risk review | — | 3 | 2 | Must | Open |
 | 3.2 | Scaling 3 → 4 → 3, read path via `-ro` | G3 | 3 | 5 | Should | Open |
 | 3.3 | Object store + Barman Cloud Plugin (WAL archiving, base backups) | G4 | 3 | 5 | Should | Open |

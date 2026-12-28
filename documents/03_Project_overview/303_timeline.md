@@ -34,10 +34,10 @@ gantt
     2.4 Python service on Kubernetes   :done, b3, 2026-12-12, 1d
     2.3 Failover tests                 :done, b2, 2026-12-24, 1d
     2.5 Flyway migrations              :b4, after b2, 2d
-    Feedback session 2                 :milestone, 2026-12-14, 0d
+    Feedback session 2                 :done, milestone, 2026-12-16, 0d
     2.6 PR pipeline                    :b5, 2026-12-14, 3d
     Buffer                             :b8, 2026-12-17, 3d
-    2.9 Sprint 2 review                :milestone, 2026-12-20, 0d
+    2.9 Sprint 2 review                :done, milestone, 2026-12-27, 0d
 
     section Sprint 3
     3.1 Planning & risk review         :c0, 2026-12-21, 1d

@@ -12,7 +12,7 @@ nav_order: 2
 | Date | Location | Topic | Participants | Status |
 |---|---|---|---|---|
 | 16.11.26 | Teams | [Feedback Session 1](#feedback-session-1) | Juan Cardoso, Florian Huber | Done |
-| ~14.12.26 | | [Feedback Session 2](#feedback-session-2) | Juan Cardoso, Florian Huber, Philip Stark | Planned |
+| 16.12.26 | Teams (written) | [Feedback Session 2](#feedback-session-2) | Juan Cardoso, Florian Huber, Philip Stark | Done |
 | ~22.01.27 | | [Feedback Session 3](#feedback-session-3) | Juan Cardoso, Florian Huber, Philip Stark | Planned |
 
 ---
@@ -29,11 +29,11 @@ nav_order: 2
 
 ## Feedback Session 2
 
-**Discussion:**
+**Discussion:** Written status update to both experts via Teams. I described where the project stands and the delays, and added screenshots of the cluster and the Pokémon shop database.
 
-**Feedback:**
+**Feedback:** Both experts acknowledged the message with a reaction. There was no further feedback.
 
-**Changes made:**
+**Changes made:** None.
 
 ---
 
