@@ -257,7 +257,7 @@ The first measurement was invalid and `analyze.sh` had a bug. Both are in the te
 
 **Behind the plan again**
 
-The sprint started one week late because of the late Sprint 1 review, and I never really caught up. The PR pipelines or the Flyway migration was not started at all. During the Christmas season it is a little hard to sit down and work on a project when you are visiting or have family or friends over. Such things do happen in projects though, and I am confident that after this sprint I will still manage to close everything in time without issues.
+The sprint started one week late because of the late Sprint 1 review, and I never really caught up. Neither the PR pipeline nor the Flyway migration was started. During the Christmas season it is a little hard to sit down and work on a project when you are visiting or have family or friends over. Such things do happen in projects though, and I am confident that after this sprint I will still manage to close everything in time without issues.
 
 **2.3 was bigger than planned**
 
