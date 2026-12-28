@@ -151,6 +151,65 @@ The new primary was ready after a few seconds, but `psycopg2.connect()` had no t
 - **The first measurement was invalid.** It started right after the cluster restart, before the cluster DNS was ready, so the probe table was not emptied. The scripts now wait for the DNS and stop if the table is not empty.
 - **`analyze.sh` measured from the first to the last failed write.** In one T5 run there was a second short outage 15 s after the failover, so it reported 21.4 s instead of 5.7 s. It now reports each outage separately, and the downtime is the longest one.
 
+### 2.5 Flyway Migrations
+
+**Goal:** The schema is built only by versioned Flyway migrations, so the database always matches the repository (G5).
+
+**Setup:** The SEM03 scripts were moved to [`db/migrations/`](https://github.com/JJotace/JJotace.github.io/tree/main/db/migrations) with `git mv` and renamed to the Flyway naming scheme. Their content is unchanged. None of them contains `CREATE EXTENSION`, because pgvector is created by CNPG (R1).
+
+| SEM03 script | Migration |
+|---|---|
+| `02_schema.sql` | `V1__schema.sql` |
+| `03_triggers.sql` | `V2__triggers.sql` |
+| `04_stored_procedures.sql` | `V3__stored_procedures.sql` |
+| `07_views.sql` | `V4__views.sql` |
+| `08_add_image_url.sql` | `V5__add_image_url.sql` |
+
+The inventory seed (`05_seed_inventory.sql`) is not a migration, because it needs the cards that the import job writes together with their embeddings. On an empty database it would fail. The tests (`06_tests.sql`) are a check and not a change, so they stay outside as well. Both remain in `db/sem03/`.
+
+The Job uses the image `flyway/flyway:13.15.0` with a fixed version, so every run uses the same Flyway. It is the open-source edition and half the size of `redgate/flyway` (1.09 GB instead of 2.1 GB), which matters because each node has to download it before the first migration.
+
+**Local test:** Before the cluster, the migrations ran against an empty PostgreSQL 16 in Docker. It was set up like the cluster, with pgvector created by the superuser and `smart_user` without superuser rights.
+
+```
+Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.065s)
+06_tests.sql: TEST 1–10 PASSED
+```
+
+The pipeline (2.6) depends on Flyway stopping on errors, so two error cases were tested as well.
+
+| Case | Result |
+|---|---|
+| V6 with a valid statement followed by a typo (`cardz`) | Exit code 1 with `relation "cardz" does not exist` and "Changes successfully rolled back". The column from the first statement does not exist, and V6 is not in `flyway_schema_history` |
+| V4 changed after it was applied | `Migration checksum mismatch for migration version 4`. `validate` and `migrate` both stop with exit code 1 |
+
+PostgreSQL can roll back schema changes in a transaction, so a failed migration leaves nothing behind.
+
+**Cluster:** The cluster database still had the schema from the manual import in 1.9. It was removed and built again by Flyway, so the migrations are proven on the cluster itself. The test order and the test customer from 2.4 are gone, and the shop data was imported again.
+
+```bash
+kubectl exec pg-shop-1 -c postgres -- psql "$URI" -c "DROP OWNED BY smart_user"
+kubectl create configmap flyway-migrations --from-file=db/migrations --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f k8s/flyway/migrate-job.yaml
+kubectl apply -f k8s/app/import-job.yaml
+kubectl exec -i pg-shop-1 -c postgres -- psql "$URI" -v ON_ERROR_STOP=1 -f - < db/sem03/05_seed_inventory.sql
+```
+
+`DROP OWNED BY smart_user` removes everything the app user owns. pgvector stays because it belongs to the superuser. The Job [`k8s/flyway/migrate-job.yaml`](https://github.com/JJotace/JJotace.github.io/blob/main/k8s/flyway/migrate-job.yaml) reads the migrations from the ConfigMap and the credentials from the secret `pg-shop-app`.
+
+| Step | Result |
+|---|---|
+| Flyway Job | 5 migrations in 0.07 s, Job 29 s including the image download |
+| Card import | 242 cards with embeddings in 7 s |
+| Seed | 424 inventory rows, 1449 items |
+| `06_tests.sql` | 10/10 passed |
+| Search "fire dragon" | 10 results, Mega Charizard X ex first |
+
+**Findings:**
+- **The first attempt on the cluster failed after the schema was already removed.** Flyway ran in Docker with `--network host` and a `kubectl port-forward`. That container runs in the Docker Desktop VM and not in the WSL distribution where the port-forward listens, so the connection was refused. The import job and the seed then failed because the tables were missing. Running Flyway as a Job inside the cluster fixed it, and the deploy pipeline (2.7) needs this Job anyway.
+- **The pgvector versions differ.** The cluster has 0.8.7, while the public image `pgvector/pgvector:pg16` already has 1.0.0. The PR pipeline (2.6) should test against the same version as the cluster.
+- **Flyway warns about its default folder** with `Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release`. The Job sets `-locations` explicitly, which removes the warning.
+
 ---
 
 ## Sprint Review

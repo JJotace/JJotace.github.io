@@ -153,10 +153,10 @@ The instance roles are not fixed to a node. After a failover another node holds 
 | CNPG operator | Creates and watches the PostgreSQL instances, promotes a replica on failover | G1, G2 | Built (1.8) |
 | `pg-shop` cluster | 1 primary and 2 replicas, PostgreSQL 16 with pgvector | G1 | Built (1.8) |
 | `Database` resource | Creates `smart_db` and the pgvector extension as superuser | G1 | Built (1.9) |
-| SEM03 schema | Tables, triggers, procedures and views from Semester 3 | G1 | Built (1.9), Flyway in 2.5 |
+| SEM03 schema | Tables, triggers, procedures and views from Semester 3 | G1 | Built (1.9), Flyway migrations (2.5) |
 | Python service | Shop API and semantic search from Semester 3, 1 replica | G2, G3 | Built (2.4) |
 | Card import Job | Loads sets and cards from CSV and computes the embeddings | G2 | Built (2.4) |
-| Flyway migration Job | Runs the migrations against the primary before the service is rolled out | G5 | Planned (2.5, 2.7) |
+| Flyway migration Job | Runs the migrations against the primary before the service is rolled out | G5 | Built (2.5), pipeline in 2.7 |
 | PR pipeline | Runs migrations and tests on a temporary database for every pull request | G5 | Planned (2.6) |
 | Self-hosted runner | Runs the deploy pipeline against the local cluster after a merge | G5 | Planned (1.10) |
 | Barman Cloud Plugin + RustFS | WAL archiving and base backups in an S3-compatible object store | G4 | Planned (3.3) |
@@ -169,7 +169,7 @@ The instance roles are not fixed to a node. After a failover another node holds 
 | Python service | `pg-shop-rw` | PostgreSQL, port 5432, as `smart_user` | Writes, stored procedures and, for now, the search |
 | Python service | `pg-shop-ro` | PostgreSQL, port 5432, as `smart_user` | Semantic search (planned, 3.2) |
 | Card import Job | `pg-shop-rw` | PostgreSQL, port 5432, as `smart_user` | Sets, cards and embeddings |
-| Flyway Job | `pg-shop-rw` | PostgreSQL, port 5432, as `smart_user` | Schema migrations (planned, 2.5) |
+| Flyway Job | `pg-shop-rw` | PostgreSQL, port 5432, as `smart_user` | Schema migrations (2.5) |
 | Primary | Replicas | Streaming replication | Copy every change to the replicas |
 | Primary | RustFS | S3 API through the Barman Cloud Plugin | WAL archive and base backups |
 | Self-hosted runner | Kubernetes API | kubectl with the `kind-sem04` context | Start the migration Job and the rollout |
