@@ -106,3 +106,4 @@ JOIN sets        s  ON s.id = c.set_id
 JOIN payments    p  ON p.order_id = o.id
 JOIN deliveries  d  ON d.order_id = o.id
 ORDER BY o.created_at DESC;
+-- Test for 2.6: changing an applied migration must fail in the PR pipeline.
