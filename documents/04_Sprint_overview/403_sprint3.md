@@ -8,7 +8,7 @@ nav_order: 3
 # 4.3 Sprint 3
 
 **Period:** 21.12.2026 – 17.01.2027  
-**Story points planned:** 35 (replanned in 2.1, originally 24)
+**Story points planned:** 56 (replanned in 3.1, originally 24)
 
 ---
 
@@ -23,16 +23,20 @@ Schema changes reach the cluster only through the pipeline, read scaling and poi
 | ID | Story | Points | Priority | Status |
 |---|---|---|---|---|
 | 2.3 | Failover tests: primary pod deletion and node drain, test protocol | 8 | Must | Done |
-| 3.1 | Sprint 3 planning & risk review | 2 | Must | Open |
+| 2.5 | Convert init scripts to Flyway migrations | 5 | Must | Done |
+| 3.1 | Sprint 3 planning & risk review | 2 | Must | Done |
+| 2.6 | PR pipeline: migrations + tests against temporary PostgreSQL + pgvector | 8 | Must | Open |
 | 1.10 | Self-hosted GitHub Actions runner | 3 | Must | Open |
 | 2.7 | Deploy pipeline: migration Job before service rollout; broken-commit test | 5 | Must | Open |
+| 2.8 | Theory: replication, failover, migrations | 3 | Must | Open |
 | 3.2 | Scaling 3 → 4 → 3, read path via `-ro` | 5 | Should | Open |
 | 3.3 | Object store + Barman Cloud Plugin (WAL archiving, base backups) | 5 | Should | Open |
 | 3.4 | Point-in-time recovery into a new cluster, data comparison | 5 | Should | Open |
-| 2.8 | Theory: replication, failover, migrations | 3 | Must | Open |
 | 3.5 | Installation documentation | 3 | Must | Open |
 | 3.6 | Final reflection | 3 | Must | Open |
 | 3.7 | Sprint 3 review | 1 | Must | Open |
+
+The stories are listed in the order they are worked on.
 
 ---
 
@@ -209,6 +213,31 @@ kubectl exec -i pg-shop-1 -c postgres -- psql "$URI" -v ON_ERROR_STOP=1 -f - < d
 - **The first attempt on the cluster failed after the schema was already removed.** Flyway ran in Docker with `--network host` and a `kubectl port-forward`. That container runs in the Docker Desktop VM and not in the WSL distribution where the port-forward listens, so the connection was refused. The import job and the seed then failed because the tables were missing. Running Flyway as a Job inside the cluster fixed it, and the deploy pipeline (2.7) needs this Job anyway.
 - **The pgvector versions differ.** The cluster has 0.8.7, while the public image `pgvector/pgvector:pg16` already has 1.0.0. The PR pipeline (2.6) should test against the same version as the cluster.
 - **Flyway warns about its default folder** with `Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release`. The Job sets `-locations` explicitly, which removes the warning.
+
+
+### 3.1 Sprint 3 Planning & Risk Review
+
+**Starting point:** Sprint 2 ended with 20 of 41 points. 2.3, 2.5 and 2.6 (21 points) were carried over. The Sprint 2 review was only held on 27.12., so 2.3 and 2.5 were finished before this planning. Together with the 35 points from the Sprint 2 planning, Sprint 3 now has 56 points. 41 of them are still open, while Sprint 1 and 2 reached 24 and 20 points.
+
+**Planning:** The stories are worked on by priority. G5 comes first, because it is a Must and the deploy pipeline (2.7) needs the runner (1.10). The theory (2.8) follows, then G3 (3.2) and G4 (3.3, 3.4). 3.2 is smaller than planned, because scaling was already tested in 1.8, so only the read path via `-ro` is left. The documentation (3.5, 3.6) starts on 12.01. at the latest, so the technical stories cannot push it out. If 2.7 is not done by 06.01., 3.4 is cut. Whatever is cut is reported to the experts and in the Sprint 3 review.
+
+**Findings from Sprint 2 that go into this sprint:**
+- The cluster has pgvector 0.8.7, the public image `pgvector/pgvector:pg16` already 1.0.0. The PR pipeline (2.6) uses the CNPG image of the cluster for its temporary database.
+- The pod template of a Job cannot be changed, so the deploy pipeline (2.7) deletes the migration Job before each run and sets `ttlSecondsAfterFinished`.
+- The shop service only connects through `-rw`. Reading through `-ro` (3.2) needs a second connection and a new image.
+
+**Risk review:**
+
+| ID | Change |
+|---|---|
+| R1 | Closed. Flyway ran all migrations as the app user (2.5). |
+| R2 | Still open, tested in 1.10. |
+| R5 | Tested in T8. Writes waited 32 s and continued by themselves. |
+| R6 | Lower. Controlled failovers took 5.6–13.9 s. A lost node took up to 82 s, which is outside G2. |
+| R8 | Happened. Little work was done over Christmas. |
+| R12 | Higher. Sprint 3 has 41 open points, about twice the velocity so far. |
+| R13 | New. Writes whose outcome the client does not know (T8). |
+| R14 | New. The CNPG operator was a single point of failure (T7). Fixed with a second replica. |
 
 ---
 

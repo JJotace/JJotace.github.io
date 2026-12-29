@@ -44,12 +44,12 @@ Each component is tested in the sprint in which it is built. Test results and fi
 | 2.2 | Failover test plan | G2 | 2 | 2 | Must | Done |
 | 2.3 | Failover tests: primary pod deletion and node drain, test protocol | G2 | 2 → 3 | 8 | Must | Done |
 | 2.4 | Python service on Kubernetes, connected via `-rw` | G2 | 2 | 5 | Must | Done |
-| 2.5 | Convert init scripts to Flyway migrations | G5 | 2 → 3 | 5 | Must | Open |
+| 2.5 | Convert init scripts to Flyway migrations | G5 | 2 → 3 | 5 | Must | Done |
 | 2.6 | PR pipeline: migrations + tests against temporary PostgreSQL + pgvector | G5 | 2 → 3 | 8 | Must | Open |
 | 2.7 | Deploy pipeline: migration Job before service rollout; broken-commit test | G5 | 2 → 3 | 5 | Must | Open |
 | 2.8 | Theory: replication, failover, migrations | G2, G5 | 2 → 3 | 3 | Must | Open |
 | 2.9 | Sprint 2 review | — | 2 | 1 | Must | Done |
-| 3.1 | Sprint 3 planning & risk review | — | 3 | 2 | Must | Open |
+| 3.1 | Sprint 3 planning & risk review | — | 3 | 2 | Must | Done |
 | 3.2 | Scaling 3 → 4 → 3, read path via `-ro` | G3 | 3 | 5 | Should | Open |
 | 3.3 | Object store + Barman Cloud Plugin (WAL archiving, base backups) | G4 | 3 | 5 | Should | Open |
 | 3.4 | Point-in-time recovery into a new cluster, data comparison | G4 | 3 | 5 | Should | Open |
@@ -143,18 +143,20 @@ Probability and impact on a scale of 1 (low) to 5 (high).
 
 | ID | Risk | P | I | Mitigation |
 |---|---|---|---|---|
-| R1 | The CNPG app user is not a superuser, so `CREATE EXTENSION vector` inside a Flyway migration fails | 4 | 3 | Confirmed in the evaluation and by a test in 1.9. CNPG creates the extension with a `Database` resource, so migrations do not need superuser rights. |
+| R1 | The CNPG app user is not a superuser, so `CREATE EXTENSION vector` inside a Flyway migration fails | 4 | 3 | Confirmed in the evaluation and by a test in 1.9. CNPG creates the extension with a `Database` resource, so migrations do not need superuser rights. Closed in the Sprint 3 planning, because Flyway ran all migrations as the app user (2.5). |
 | R2 | GitHub-hosted runners cannot reach the local kind cluster | 5 | 4 | Self-hosted runner on my own device (1.10). Fallback: run the migration Job manually; PR checks stay automated. |
 | R3 | The resources of my own device are not enough for 4 PostgreSQL instances plus object store | 2 | 4 | 64 GB RAM available; measure actual usage in Sprint 1. Fallback: cloud VM. |
 | R4 | No mature S3-compatible object store: MinIO's free edition is no longer maintained; the alternatives (RustFS, Garage, SeaweedFS) are younger or not documented for the Barman Cloud Plugin | 2 | 3 | Evaluated in Story 1.5: RustFS chosen, Garage as fallback. Test a backup early in Sprint 3 so a switch is still possible. |
-| R5 | Synchronous replication blocks writes when no replica can confirm | 3 | 4 | Test this case explicitly in the failover tests and document the trade-off. |
-| R6 | Failover downtime exceeds the 60 s target | 2 | 2 | According to the CNPG defaults, a controlled failover (pod deletion, node drain) hands over within seconds; a sudden node loss takes 55–70 s and is outside G2. Open question: whether open client connections delay the shutdown of the old primary. Measure in the failover tests (2.3). |
+| R5 | Synchronous replication blocks writes when no replica can confirm | 3 | 4 | Test this case explicitly in the failover tests and document the trade-off. Tested in T8 (2.3). Writes waited 32 s while both replicas were fenced and continued by themselves. |
+| R6 | Failover downtime exceeds the 60 s target | 1 | 2 | According to the CNPG defaults, a controlled failover (pod deletion, node drain) hands over within seconds; a sudden node loss takes 55–70 s and is outside G2. Open question: whether open client connections delay the shutdown of the old primary. Measure in the failover tests (2.3). Measured in 2.3: controlled failovers took 5.6–13.9 s, a sudden node loss up to 82 s. |
 | R7 | Total effort exceeds the 50-hour budget | 4 | 4 | G3 and G4 are Should-haves and are reduced first. |
-| R8 | Christmas holidays reduce available time in Sprint 3 | 4 | 4 | Start Sprint 3 stories before the holidays where possible. In Semester 3 a holiday also delayed a sprint. The impact was raised in the Sprint 2 planning, because Sprint 3 now has 35 points. |
+| R8 | Christmas holidays reduce available time in Sprint 3 | 5 | 4 | Start Sprint 3 stories before the holidays where possible. In Semester 3 a holiday also delayed a sprint. The impact was raised in the Sprint 2 planning, because Sprint 3 now has 35 points. It happened, little work was done over Christmas. |
 | R9 | With local storage, a lost node loses its replica's data | 5 | 2 | Expected behaviour: CNPG rebuilds the replica from the primary. Test it and document it. |
 | R10 | Demo fails during the colloquium | 2 | 5 | Scripted setup from the repository; recorded demo as backup. |
 | R11 | The repository is public, so anyone can open a pull request. If pull requests ran on the self-hosted runner, their code would run on my own device. | 2 | 5 | The self-hosted runner only runs after a merge to `main`, which only I can do. Pull request checks run on GitHub-hosted runners. |
-| R12 | The delay from Sprint 1 (13 points carried over) leaves too little time for Sprint 2 and 3 | 4 | 4 | Added in the Sprint 2 planning. Sprint 2 is ordered by priority and ends with a buffer. The runner, the deploy pipeline and the theory move to Sprint 3. If Sprint 2 is behind at feedback session 2, the PR pipeline moves as well. |
+| R12 | The delay from Sprint 1 (13 points carried over) leaves too little time for Sprint 2 and 3 | 5 | 4 | Added in the Sprint 2 planning. Sprint 2 is ordered by priority and ends with a buffer. The runner, the deploy pipeline and the theory move to Sprint 3. If Sprint 2 is behind at feedback session 2, the PR pipeline moves as well. Sprint 2 carried over 21 points, so Sprint 3 has 41 open points. G3 and G4 come last, and 3.4 is cut if 2.7 is not done by 06.01. |
+| R13 | A write times out on the client, but the primary has already committed it, so the client does not know whether it happened | 3 | 3 | Added in the Sprint 3 planning. Seen in T8, where 15 writes counted as failed were stored. A client must be able to repeat a write without creating a duplicate. The shop service does not do this, which is documented as a limit. |
+| R14 | The CNPG operator runs as a single pod. If it is lost together with the primary, there is no failover | 1 | 4 | Added in the Sprint 3 planning. Found in T7. The operator now runs with 2 replicas and leader election (`k8s/cnpg/operator-ha-patch.yaml`). The patch must be applied again after an operator upgrade. |
 
 ```mermaid
 quadrantChart
@@ -170,13 +172,15 @@ quadrantChart
     R3: [0.38, 0.82]
     R4: [0.38, 0.62]
     R5: [0.55, 0.75]
-    R6: [0.38, 0.38]
+    R6: [0.18, 0.38]
     R7: [0.82, 0.85]
-    R8: [0.88, 0.68]
+    R8: [0.92, 0.68]
     R9: [0.92, 0.38]
     R10: [0.38, 0.95]
     R11: [0.32, 0.88]
-    R12: [0.72, 0.72]
+    R12: [0.88, 0.72]
+    R13: [0.55, 0.55]
+    R14: [0.18, 0.75]
 ```
 
 Sources for R4 and R6: [MinIO alternatives](https://vegardit.com/en/blog/minio-alternatives/), [CNPG failover](https://github.com/cloudnative-pg/cloudnative-pg/blob/main/docs/src/failover.md), [CNPG instance manager](https://github.com/cloudnative-pg/cloudnative-pg/blob/main/docs/src/instance_manager.md).

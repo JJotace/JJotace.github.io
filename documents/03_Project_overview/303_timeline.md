@@ -32,23 +32,23 @@ gantt
     1.6 System design                  :done, a6, 2026-12-06, 1d
     2.2 Failover test plan             :done, b1, 2026-12-06, 1d
     2.4 Python service on Kubernetes   :done, b3, 2026-12-12, 1d
-    2.3 Failover tests                 :done, b2, 2026-12-24, 1d
-    2.5 Flyway migrations              :b4, after b2, 2d
     Feedback session 2                 :done, milestone, 2026-12-16, 0d
-    2.6 PR pipeline                    :b5, 2026-12-14, 3d
-    Buffer                             :b8, 2026-12-17, 3d
     2.9 Sprint 2 review                :done, milestone, 2026-12-27, 0d
 
     section Sprint 3
-    3.1 Planning & risk review         :c0, 2026-12-21, 1d
-    1.10 Self-hosted runner            :a10, after c0, 2d
-    2.7 Deploy pipeline                :b6, after a10, 3d
-    3.2 Scaling & -ro                  :c1, after b6, 3d
-    3.3 Backups                        :c2, after c1, 3d
-    3.4 PITR                           :c3, after c2, 3d
-    2.8 Theory                         :b7, after c3, 2d
-    3.5 Installation docs              :c4, after b7, 2d
+    2.3 Failover tests                 :done, b2, 2026-12-24, 1d
+    2.5 Flyway migrations              :done, b4, 2026-12-27, 1d
+    3.1 Planning & risk review         :done, c0, 2026-12-29, 1d
+    2.6 PR pipeline                    :b5, 2026-12-30, 3d
+    1.10 Self-hosted runner            :a10, after b5, 1d
+    2.7 Deploy pipeline                :b6, after a10, 2d
+    2.8 Theory                         :b7, after b6, 2d
+    3.2 Read path via -ro              :c1, after b7, 2d
+    3.3 Backups                        :c2, after c1, 2d
+    3.4 PITR                           :c3, after c2, 1d
+    3.5 Installation docs              :c4, 2027-01-12, 2d
     3.6 Final reflection               :c5, after c4, 2d
+    Buffer                             :c6, after c5, 1d
     3.7 Sprint 3 review                :milestone, 2027-01-17, 0d
 
     section Closure
@@ -63,8 +63,8 @@ gantt
 | Phase | Planned | Replanned | Actual |
 |---|---|---|---|
 | Sprint 1 | 37 | 37 | 24 |
-| Sprint 2 | 39 | 41 | |
-| Sprint 3 | 24 | 35 | |
+| Sprint 2 | 39 | 41 | 20 |
+| Sprint 3 | 24 | 56 | |
 | Closure | 5 | 5 | |
 
-Sprint 3 was planned lighter because it includes the Christmas holidays (R8). In the Sprint 2 planning, 1.6 and 1.9 moved to Sprint 2, and 1.10, 2.7 and 2.8 moved to Sprint 3 (R12).
+Sprint 3 was planned lighter because it includes the Christmas holidays (R8). In the Sprint 2 planning, 1.6 and 1.9 moved to Sprint 2, and 1.10, 2.7 and 2.8 moved to Sprint 3 (R12). In the Sprint 3 planning, 2.3, 2.5 and 2.6 were added from Sprint 2.
