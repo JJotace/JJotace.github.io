@@ -1,0 +1,29 @@
+# Tests the Flyway migrations on every pull request (2.6).
+# Runs on a GitHub-hosted runner, because anyone can open a pull request on a public repository (R11).
+name: PR migrations
+
+on:
+  pull_request:
+    paths:
+      - "db/**"
+      - ".github/workflows/pr-migrations.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  migrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check out the migrations of the base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git worktree add /tmp/base "origin/$BASE_REF"
+
+      - name: Test migrations
+        run: bash db/ci/test_migrations.sh db/migrations /tmp/base/db/migrations
